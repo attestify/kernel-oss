@@ -1,0 +1,7 @@
+blueprint_id = "kernel-new-identity-gw"
+blueprint_version = "0.1.0"
+blueprint_name = "Kernel New Identity Gateway"
+blueprint_type = "gateway"
+component = "new-identity"
+owner = "attestify-kernel-oss"
+source_project_role = "kernel-foundation"

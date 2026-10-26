@@ -104,6 +104,23 @@ Format/check these fixtures explicitly with Rust edition 2024; ordinary Cargo
 formatting need not discover intentionally invalid fixture implementations.
 Preserve the discovery baseline below; new tests do not replace its obligations.
 
+
+New Identity Gateway Response behavior is tested in
+`src/gateway/new_identity/response/tests.rs`; marker tests remain in
+`src/gateway/new_identity/tests.rs`. Those marker tests and
+`tests/new_identity_consumer.rs` reuse the same test-only fixtures under
+`src/gateway/new_identity/tests/value/`, each with a sibling test companion.
+`tests/new_identity_compile.rs` compiles the actual library using the fixtures
+in `tests/fixtures/new_identity/`. A positive binary executes silently before
+intended privacy, Default, mutation, raw-ULID caller/implementation binding,
+Copy and Hash rejections
+are checked. Run `cargo test --test new_identity_compile --locked --offline`.
+Generated manifests, lockfile and isolated output remain under
+`target/new-identity-contract-<process-id>/` and are cleaned on normal return
+and assertion unwinding. The temporary lock is not the root locked resolution.
+Format these fixture roots explicitly with Rust edition 2024. Preserve the
+existing guarded test-discovery census and required behaviors.
+
 ### Generator tests and checks
 
 Generator unit tests remain under `tools/`. They verify parsing, deterministic

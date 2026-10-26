@@ -145,6 +145,8 @@ Kernel examples demonstrate the expected pattern:
 
 | Type | Module Path | Role | Builder | Used By |
 | --- | --- | --- | --- | --- |
+| `NewIdentityResponse` | `kernel_oss::gateway::new_identity::NewIdentityResponse` | Gateway response (unreleased source) | `builder()` | `NewIdentityGW`, `AsyncNewIdentityGW` |
+| `NewIdentityResponseBuilder` | `kernel_oss::gateway::new_identity::NewIdentityResponseBuilder` | Parent-owned builder (unreleased source) | `new()` / `Default` | `NewIdentityResponse` |
 | `RetrieveDirectoryPathRequest` | `kernel_oss::gateway::retrieve_directory_path::RetrieveDirectoryPathRequest` | Gateway request | `builder()` | `RetrieveDirectoryPathGW`, `AsyncRetrieveDirectoryPathGW` |
 | `FileDataRequest` | `kernel_oss::gateway::file_data::FileDataRequest` | Gateway request | `builder()` | `FileDataGW`, `AsyncFileDataGW` |
 | `WriteLogEntryRequest` | `kernel_oss::gateway::write_log_entry::WriteLogEntryRequest` | Gateway request | `builder()` | `WriteLogEntryGW`, `AsyncWriteLogEntryGW` |
@@ -227,8 +229,8 @@ sink failures and emits no diagnostics.
 
 | Trait | Module Path | Execution Model | Request | Response | Use When |
 | --- | --- | --- | --- | --- | --- |
-| `NewIdentityGW` | `kernel_oss::gateway::new_identity::NewIdentityGW` | sync | none | `ULID` | A caller needs a newly generated identity. |
-| `AsyncNewIdentityGW` | `kernel_oss::gateway::new_identity::AsyncNewIdentityGW` | async | none | `ULID` | Async identity generation. |
+| `NewIdentityGW` | `kernel_oss::gateway::new_identity::NewIdentityGW` | sync | none | `NewIdentityResponse` (unreleased source; 0.6.0: `ULID`) | A caller needs a newly generated identity. |
+| `AsyncNewIdentityGW` | `kernel_oss::gateway::new_identity::AsyncNewIdentityGW` | async | none | `NewIdentityResponse` (unreleased source; 0.6.0: `ULID`) | Async identity generation. |
 | `CurrentUTCTimestampGW` | `kernel_oss::gateway::current_utc_timestamp::CurrentUTCTimestampGW` | sync | none | `UTCTimestamp` | A caller needs the current UTC timestamp. |
 | `AsyncCurrentUTCTimestampGW` | `kernel_oss::gateway::current_utc_timestamp::AsyncCurrentUTCTimestampGW` | async | none | `UTCTimestamp` | Async timestamp retrieval. |
 | `RetrieveDirectoryPathGW` | `kernel_oss::gateway::retrieve_directory_path::RetrieveDirectoryPathGW` | sync | `RetrieveDirectoryPathRequest` | `String` | A caller needs a directory path by key. |
@@ -237,6 +239,13 @@ sink failures and emits no diagnostics.
 | `AsyncFileDataGW` | `kernel_oss::gateway::file_data::AsyncFileDataGW` | async | `FileDataRequest` | `Vec<u8>` | Async file data retrieval. |
 | `WriteLogEntryGW` | `kernel_oss::gateway::write_log_entry::WriteLogEntryGW` | sync | `WriteLogEntryRequest` | `()` | Compatibility request/Result log-entry writing. |
 | `AsyncWriteLogEntryGW` | `kernel_oss::gateway::write_log_entry::AsyncWriteLogEntryGW` | async | `WriteLogEntryRequest` | `()` | Compatibility async request/Result log-entry writing. |
+
+The [New Identity Gateway consumer contract](gateway/new_identity/README.md)
+describes the owned Response design implemented in unreleased source. Released
+Kernel OSS 0.6.0 still returns bare ULID. Implementations must finalize
+`NewIdentityResponse`; callers read its `identity()` accessor. This is a breaking
+source-contract change; the deprecated `gateway::identity::IdentityGateway`
+retains its existing raw-ULID API.
 
 ## Compatibility And Deprecations
 

@@ -1,0 +1,142 @@
+{
+  "owning_record": "09-qualification.md, Execution and results",
+  "date": "2026-10-23",
+  "source_revision": "8b019e0066aec82b14cf47487b84ccddf78ea9e3",
+  "accepted_input_identity_reference": "../../../components/NI-GW/verification.json",
+  "input_comparison": "All 34 source inputs and five package inputs match accepted identities before and after this separate run; seven retained files also equal HEAD.",
+  "source_identity_record_sha256": "e60f1d5ab31721f3fdfaa024d5c9cc94720f5e469acdd9cc1e4d2adea804e9ae",
+  "component_acceptance_record_sha256": "4b54c3b56aeb7eee78568218237860bf963dfc1fa99e52f40fe52806b5dd9672",
+  "cargo_manifest_sha256": "6cb3039839867fbb37c5b4123a291bba9f85fa789ac2c5857fa40b49941f31c8",
+  "cargo_lock_sha256": "9c9c64da4ad8db6fa588ddcf7970dd11b31f426ce51e143bd6f9eee0d3ef880c",
+  "environment": {
+    "CARGO_INCREMENTAL": "0",
+    "host": "aarch64-apple-darwin",
+    "scope": "macOS host; no production Driver/Application/facade or release qualification"
+  },
+  "commands": [
+    {
+      "name": "NI-Q01-composition-example",
+      "command": [
+        "cargo",
+        "run",
+        "--example",
+        "gateway_usecase_composition",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss",
+      "exit_code": 0,
+      "seconds": 0.457,
+      "stdout": "",
+      "stderr": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s\n     Running `target/debug/examples/gateway_usecase_composition`\n"
+    },
+    {
+      "name": "NI-Q02-positive-build",
+      "command": [
+        "cargo",
+        "build",
+        "--offline",
+        "--manifest-path",
+        "/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/target/new-identity-qualification-current/Cargo.toml",
+        "--target-dir",
+        "/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/target/new-identity-qualification-current/build",
+        "--bin",
+        "positive",
+        "--message-format=json"
+      ],
+      "cwd": "/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/target/new-identity-qualification-current",
+      "exit_code": 0,
+      "seconds": 2.118,
+      "stdout": "{\"reason\":\"compiler-artifact\",\"package_id\":\"path+file:///Volumes/Bills%20T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss#kernel_oss@0.6.0\",\"manifest_path\":\"/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/Cargo.toml\",\"target\":{\"kind\":[\"lib\"],\"crate_types\":[\"lib\"],\"name\":\"kernel_oss\",\"src_path\":\"/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/src/lib.rs\",\"edition\":\"2024\",\"doc\":true,\"doctest\":true,\"test\":true},\"profile\":{\"opt_level\":\"0\",\"debuginfo\":2,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[],\"filenames\":[\"/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/target/new-identity-qualification-current/build/debug/deps/libkernel_oss-bcf12ff465f0e6a6.rlib\",\"/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/target/new-identity-qualification-current/build/debug/deps/libkernel_oss-bcf12ff465f0e6a6.rmeta\"],\"executable\":null,\"fresh\":false}\n{\"reason\":\"compiler-artifact\",\"package_id\":\"path+file:///Volumes/Bills%20T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/target/new-identity-qualification-current#new_identity_qualification@0.0.0\",\"manifest_path\":\"/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/target/new-identity-qualification-current/Cargo.toml\",\"target\":{\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"positive\",\"src_path\":\"/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/tests/fixtures/new_identity/positive.rs\",\"edition\":\"2024\",\"doc\":true,\"doctest\":false,\"test\":true},\"profile\":{\"opt_level\":\"0\",\"debuginfo\":2,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[],\"filenames\":[\"/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/target/new-identity-qualification-current/build/debug/positive\"],\"executable\":\"/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/target/new-identity-qualification-current/build/debug/positive\",\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\n",
+      "stderr": "     Locking 1 package to latest Rust 1.98.1 compatible version\n   Compiling kernel_oss v0.6.0 (/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss)\n   Compiling new_identity_qualification v0.0.0 (/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/target/new-identity-qualification-current)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.05s\n"
+    },
+    {
+      "name": "NI-Q02-positive-execution",
+      "command": [
+        "/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/target/new-identity-qualification-current/build/debug/positive"
+      ],
+      "cwd": "/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/target/new-identity-qualification-current",
+      "exit_code": 0,
+      "seconds": 0.15,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "NI-Q03-package",
+      "command": [
+        "cargo",
+        "package",
+        "--list",
+        "--allow-dirty",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss",
+      "exit_code": 0,
+      "seconds": 0.232,
+      "stdout": ".cargo_vcs_info.json\nCHANGELOG.md\nCargo.lock\nCargo.toml\nCargo.toml.orig\nLICENSE\nREADME.md\nTHIRD_PARTY_NOTICES.md\ndocs/._README.md\ndocs/._kernel-catalog.md\ndocs/._testing.md\ndocs/README.md\ndocs/gateway/new_identity/._README.md\ndocs/gateway/new_identity/._blueprint.md\ndocs/gateway/new_identity/._blueprint.toml\ndocs/gateway/new_identity/README.md\ndocs/gateway/new_identity/blueprint.md\ndocs/gateway/new_identity/blueprint.toml\ndocs/gateway/new_identity/diagrams/._sequence.puml\ndocs/gateway/new_identity/diagrams/._sequence.svg\ndocs/gateway/new_identity/diagrams/sequence.puml\ndocs/gateway/new_identity/diagrams/sequence.svg\ndocs/kernel-catalog.md\ndocs/logging/README.md\ndocs/logging/design.md\ndocs/logging/source-layout.md\ndocs/readme-standard.md\ndocs/testing.md\ndocs/values/text/README.md\ndocs/values/text/design.md\ndocs/values/uri/url/README.md\ndocs/values/uri/url/architecture.puml\ndocs/values/uri/url/design.md\nexamples/._gateway_usecase_composition.rs\nexamples/async_gateway_usecase_composition.rs\nexamples/error_provenance.rs\nexamples/gateway_usecase_composition.rs\nexamples/unit_success_payload.rs\nexamples/value_object_and_entity.rs\nsrc/algorithms/mod.rs\nsrc/algorithms/os_home_directory.rs\nsrc/algorithms/os_home_directory_tests.rs\nsrc/algorithms/signature_algorithm.rs\nsrc/algorithms/signature_algorithm_tests.rs\nsrc/core/mod.rs\nsrc/core/traits/mod.rs\nsrc/entity/mod.rs\nsrc/error/mod.rs\nsrc/error/provenance.rs\nsrc/error/tests.rs\nsrc/gateway/current_utc_timestamp/mod.rs\nsrc/gateway/current_utc_timestamp/tests.rs\nsrc/gateway/directory_list/mod.rs\nsrc/gateway/directory_list/tests.rs\nsrc/gateway/file_data/mod.rs\nsrc/gateway/file_data/tests.rs\nsrc/gateway/file_data_gateway/mod.rs\nsrc/gateway/file_data_gateway/tests.rs\nsrc/gateway/identity/mod.rs\nsrc/gateway/identity/tests.rs\nsrc/gateway/logger/mod.rs\nsrc/gateway/logger/tests.rs\nsrc/gateway/mod.rs\nsrc/gateway/new_identity/._mod.rs\nsrc/gateway/new_identity/._response\nsrc/gateway/new_identity/._seam.rs\nsrc/gateway/new_identity/._tests\nsrc/gateway/new_identity/._tests.rs\nsrc/gateway/new_identity/mod.rs\nsrc/gateway/new_identity/response/._mod.rs\nsrc/gateway/new_identity/response/._tests.rs\nsrc/gateway/new_identity/response/mod.rs\nsrc/gateway/new_identity/response/tests.rs\nsrc/gateway/new_identity/seam.rs\nsrc/gateway/new_identity/tests/._value\nsrc/gateway/new_identity/tests/value/._async_static_new_identity_gateway\nsrc/gateway/new_identity/tests/value/._mod.rs\nsrc/gateway/new_identity/tests/value/._static_new_identity_gateway\nsrc/gateway/new_identity/tests/value/async_static_new_identity_gateway/._mod.rs\nsrc/gateway/new_identity/tests/value/async_static_new_identity_gateway/._tests.rs\nsrc/gateway/new_identity/tests/value/async_static_new_identity_gateway/mod.rs\nsrc/gateway/new_identity/tests/value/async_static_new_identity_gateway/tests.rs\nsrc/gateway/new_identity/tests/value/mod.rs\nsrc/gateway/new_identity/tests/value/static_new_identity_gateway/._mod.rs\nsrc/gateway/new_identity/tests/value/static_new_identity_gateway/._tests.rs\nsrc/gateway/new_identity/tests/value/static_new_identity_gateway/mod.rs\nsrc/gateway/new_identity/tests/value/static_new_identity_gateway/tests.rs\nsrc/gateway/new_identity/tests.rs\nsrc/gateway/retrieve_directory_path/mod.rs\nsrc/gateway/retrieve_directory_path/tests.rs\nsrc/gateway/tests.rs\nsrc/gateway/utc_timestamp/mod.rs\nsrc/gateway/utc_timestamp/tests.rs\nsrc/gateway/write_log_entry/mod.rs\nsrc/gateway/write_log_entry/tests.rs\nsrc/lib.rs\nsrc/logging/mod.rs\nsrc/logging/no_op_logger/mod.rs\nsrc/logging/no_op_logger/tests.rs\nsrc/logging/seam.rs\nsrc/response/mod.rs\nsrc/ulid/base32.rs\nsrc/ulid/base32_tests.rs\nsrc/ulid/mod.rs\nsrc/ulid/ulid_tests.rs\nsrc/usecase/mod.rs\nsrc/usecase/tests.rs\nsrc/usecase_event_handler/mod.rs\nsrc/usecase_event_handler/no_op/mod.rs\nsrc/usecase_event_handler/no_op/tests.rs\nsrc/usecase_event_handler/seam.rs\nsrc/values/copy_value.rs\nsrc/values/datetime/mod.rs\nsrc/values/datetime/start_time/mod.rs\nsrc/values/datetime/start_time/tests.rs\nsrc/values/datetime/utc_timestamp/mod.rs\nsrc/values/datetime/utc_timestamp/tests.rs\nsrc/values/directory/directory_list/mod.rs\nsrc/values/directory/directory_list/tests.rs\nsrc/values/directory/mod.rs\nsrc/values/directory/name/mod.rs\nsrc/values/directory/name/tests.rs\nsrc/values/file_system/file_name/mod.rs\nsrc/values/file_system/file_name/tests.rs\nsrc/values/file_system/mod.rs\nsrc/values/mod.rs\nsrc/values/nrn/filepath_codec/mod.rs\nsrc/values/nrn/filepath_codec/tests.rs\nsrc/values/nrn/mod.rs\nsrc/values/nrn/tests.rs\nsrc/values/specification/api_version/mod.rs\nsrc/values/specification/api_version/tests.rs\nsrc/values/specification/assurance_procedure/action/mod.rs\nsrc/values/specification/assurance_procedure/action/tests.rs\nsrc/values/specification/assurance_procedure/activities/mod.rs\nsrc/values/specification/assurance_procedure/activities/tests.rs\nsrc/values/specification/assurance_procedure/activity/mod.rs\nsrc/values/specification/assurance_procedure/activity/tests.rs\nsrc/values/specification/assurance_procedure/artifact/mod.rs\nsrc/values/specification/assurance_procedure/artifact/tests.rs\nsrc/values/specification/assurance_procedure/artifacts/mod.rs\nsrc/values/specification/assurance_procedure/artifacts/tests.rs\nsrc/values/specification/assurance_procedure/mod.rs\nsrc/values/specification/assurance_procedure/procedure/mod.rs\nsrc/values/specification/assurance_procedure/procedure/tests.rs\nsrc/values/specification/assurance_report/action/mod.rs\nsrc/values/specification/assurance_report/action/tests.rs\nsrc/values/specification/assurance_report/activities/mod.rs\nsrc/values/specification/assurance_report/activities/tests.rs\nsrc/values/specification/assurance_report/activity/mod.rs\nsrc/values/specification/assurance_report/activity/tests.rs\nsrc/values/specification/assurance_report/additional_information/mod.rs\nsrc/values/specification/assurance_report/additional_information/tests.rs\nsrc/values/specification/assurance_report/mod.rs\nsrc/values/specification/assurance_report/signed_file/mod.rs\nsrc/values/specification/assurance_report/signed_file/tests.rs\nsrc/values/specification/assurance_report/summary/mod.rs\nsrc/values/specification/assurance_report/summary/tests.rs\nsrc/values/specification/description/mod.rs\nsrc/values/specification/description/tests.rs\nsrc/values/specification/file_path/mod.rs\nsrc/values/specification/file_path/tests.rs\nsrc/values/specification/kind/mod.rs\nsrc/values/specification/kind/tests.rs\nsrc/values/specification/metadata/mod.rs\nsrc/values/specification/metadata/tests.rs\nsrc/values/specification/mod.rs\nsrc/values/specification/name/mod.rs\nsrc/values/specification/name/tests.rs\nsrc/values/specification/outcome/mod.rs\nsrc/values/specification/outcome/tests.rs\nsrc/values/specification/procedure/mod.rs\nsrc/values/specification/procedure/tests.rs\nsrc/values/specification/repository_link/mod.rs\nsrc/values/specification/repository_link/tests.rs\nsrc/values/specification/short_description/mod.rs\nsrc/values/specification/short_description/tests.rs\nsrc/values/specification/subject/mod.rs\nsrc/values/specification/subject/tests.rs\nsrc/values/specification/subject_id/mod.rs\nsrc/values/specification/subject_id/tests.rs\nsrc/values/specification/traits/mod.rs\nsrc/values/specification/v1_0_0/assurance_procedure/mod.rs\nsrc/values/specification/v1_0_0/assurance_procedure/tests.rs\nsrc/values/specification/v1_0_0/assurance_report/mod.rs\nsrc/values/specification/v1_0_0/assurance_report/tests.rs\nsrc/values/specification/v1_0_0/mod.rs\nsrc/values/strings/mod.rs\nsrc/values/strings/tests.rs\nsrc/values/text/block/mod.rs\nsrc/values/text/block/tests.rs\nsrc/values/text/line/mod.rs\nsrc/values/text/line/tests.rs\nsrc/values/text/mod.rs\nsrc/values/text/nfc_text/mod.rs\nsrc/values/text/nfc_text/normalization/conformance_tests.rs\nsrc/values/text/nfc_text/normalization/mod.rs\nsrc/values/text/nfc_text/normalization/tables.rs\nsrc/values/text/nfc_text/normalization/tests.rs\nsrc/values/text/nfc_text/tests.rs\nsrc/values/uri/mod.rs\nsrc/values/uri/url/engine/form_urlencoded/mod.rs\nsrc/values/uri/url/engine/form_urlencoded/tests.rs\nsrc/values/uri/url/engine/host/mod.rs\nsrc/values/uri/url/engine/host/tests.rs\nsrc/values/uri/url/engine/idna/conformance_tests.rs\nsrc/values/uri/url/engine/idna/fixture_vectors.rs\nsrc/values/uri/url/engine/idna/mod.rs\nsrc/values/uri/url/engine/idna/punycode/mod.rs\nsrc/values/uri/url/engine/idna/punycode/tests.rs\nsrc/values/uri/url/engine/idna/tables.rs\nsrc/values/uri/url/engine/idna/tests.rs\nsrc/values/uri/url/engine/idna/wpt_idna_v2_vectors.rs\nsrc/values/uri/url/engine/idna/wpt_vectors.rs\nsrc/values/uri/url/engine/mod.rs\nsrc/values/uri/url/engine/parser/mod.rs\nsrc/values/uri/url/engine/parser/tests.rs\nsrc/values/uri/url/engine/percent_encoding/conformance_tests.rs\nsrc/values/uri/url/engine/percent_encoding/mod.rs\nsrc/values/uri/url/engine/percent_encoding/tests.rs\nsrc/values/uri/url/engine/record/mod.rs\nsrc/values/uri/url/engine/record/tests.rs\nsrc/values/uri/url/engine/serializer/mod.rs\nsrc/values/uri/url/engine/serializer/tests.rs\nsrc/values/uri/url/engine/tests.rs\nsrc/values/uri/url/mod.rs\nsrc/values/uri/url/tests.rs\ntests/._new_identity_compile.rs\ntests/._new_identity_consumer.rs\ntests/data/nfc/unicode/NormalizationTest-17.0.0.txt\ntests/data/nfc/unicode/README.md\ntests/data/url/CHECKSUMS.sha256\ntests/data/url/NOTICE.md\ntests/data/url/SOURCES.tsv\ntests/data/url/licenses/WPT-LICENSE.md\ntests/data/url/oracle/case-inventory.tsv\ntests/data/url/oracle/locked-url-2.5.7.json\ntests/data/url/unicode/IdnaTestV2.txt\ntests/data/url/wpt/IdnaTestV2.json\ntests/data/url/wpt/percent-encoding.json\ntests/data/url/wpt/setters_tests.json\ntests/data/url/wpt/toascii.json\ntests/data/url/wpt/urltestdata.json\ntests/error_provenance_public_api.rs\ntests/fixtures/._new_identity\ntests/fixtures/logging/extra_initialize.rs\ntests/fixtures/logging/missing_method.rs\ntests/fixtures/logging/non_send.rs\ntests/fixtures/logging/non_sync.rs\ntests/fixtures/logging/positive.rs\ntests/fixtures/logging/result_return.rs\ntests/fixtures/logging/value/extra_initialize/mod.rs\ntests/fixtures/logging/value/missing_method/mod.rs\ntests/fixtures/logging/value/non_send/mod.rs\ntests/fixtures/logging/value/non_sync/mod.rs\ntests/fixtures/logging/value/result_return/mod.rs\ntests/fixtures/new_identity/._positive.rs\ntests/fixtures/new_identity/._raw_ulid_result.rs\ntests/fixtures/new_identity/._response_copy.rs\ntests/fixtures/new_identity/._response_default.rs\ntests/fixtures/new_identity/._response_hash.rs\ntests/fixtures/new_identity/._response_literal.rs\ntests/fixtures/new_identity/._response_mutation.rs\ntests/fixtures/new_identity/positive.rs\ntests/fixtures/new_identity/raw_ulid_result.rs\ntests/fixtures/new_identity/response_copy.rs\ntests/fixtures/new_identity/response_default.rs\ntests/fixtures/new_identity/response_hash.rs\ntests/fixtures/new_identity/response_literal.rs\ntests/fixtures/new_identity/response_mutation.rs\ntests/fixtures/usecase_event_handler/domain.rs\ntests/fixtures/usecase_event_handler/foreign_binding.rs\ntests/fixtures/usecase_event_handler/missing_base.rs\ntests/fixtures/usecase_event_handler/missing_event.rs\ntests/fixtures/usecase_event_handler/non_send_constructor.rs\ntests/fixtures/usecase_event_handler/non_sync_default.rs\ntests/fixtures/usecase_event_handler/non_sync_handler.rs\ntests/fixtures/usecase_event_handler/positive.rs\ntests/fixtures/usecase_event_handler/wrong_input.rs\ntests/fixtures/usecase_event_handler/wrong_marker.rs\ntests/generated/p6_vectors.rs\ntests/generated/urltestdata_vectors.rs\ntests/logging_compile.rs\ntests/logging_consumer.rs\ntests/logging_support/mod.rs\ntests/logging_support/value/mod.rs\ntests/logging_support/value/recording_logger/mod.rs\ntests/new_identity_compile.rs\ntests/new_identity_consumer.rs\ntests/nfc_text_unicode_17_conformance.rs\ntests/test-coverage-baseline.tsv\ntests/url_conformance.rs\ntests/usecase_event_handler_compile.rs\ntests/usecase_event_handler_consumer.rs\nthird-party/licenses/Unicode-3.0.txt\nthird-party/licenses/ulid-rs-MIT.txt\nthird-party/licenses/unicode-normalization-MIT.txt\ntools/test-layout/verify_test_coverage_baseline.py\ntools/unicode-nfc/README.md\ntools/unicode-nfc/checksums.sha256\ntools/unicode-nfc/data/DerivedNormalizationProps-17.0.0.txt\ntools/unicode-nfc/data/README.md\ntools/unicode-nfc/data/UnicodeData-17.0.0.txt\ntools/unicode-nfc/generate_tables.py\ntools/unicode-nfc/test_generate_tables.py\ntools/url-data/README.md\ntools/url-data/build_oracle_inventory.py\ntools/url-data/data/CHECKSUMS.sha256\ntools/url-data/data/SOURCES.tsv\ntools/url-data/data/unicode/DerivedBidiClass.txt\ntools/url-data/data/unicode/DerivedGeneralCategory.txt\ntools/url-data/data/unicode/DerivedJoiningType.txt\ntools/url-data/data/unicode/IdnaMappingTable.txt\ntools/url-data/generate_idna_tables.py\ntools/url-data/generate_idna_vectors.py\ntools/url-data/generate_p6_url_qualification_vectors.py\ntools/url-data/generate_urltestdata_vectors.py\ntools/url-data/generate_wpt_idna_v2_vectors.py\ntools/url-data/generate_wpt_idna_vectors.py\ntools/url-data/test_generate_idna_tables.py\ntools/url-data/test_generate_p6_url_qualification_vectors.py\ntools/url-data/test_generate_urltestdata_vectors.py\ntools/url-data/url_benchmark_corpus.rs\ntools/url-data/url_performance.rs\ntools/url-data/validate_oracle_inventory.py\ntools/url-data/verify_custody.py\n",
+      "stderr": ""
+    },
+    {
+      "name": "tool-rustc",
+      "command": [
+        "rustc",
+        "-Vv"
+      ],
+      "cwd": "/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss",
+      "exit_code": 0,
+      "seconds": 0.033,
+      "stdout": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: aarch64-apple-darwin\nrelease: 1.98.1\nLLVM version: 22.1.8\n",
+      "stderr": ""
+    },
+    {
+      "name": "tool-cargo",
+      "command": [
+        "cargo",
+        "-V"
+      ],
+      "cwd": "/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss",
+      "exit_code": 0,
+      "seconds": 0.019,
+      "stdout": "cargo 1.98.1 (797e8a9bc 2026-08-05)\n",
+      "stderr": ""
+    },
+    {
+      "name": "resolved-dependencies",
+      "command": [
+        "cargo",
+        "tree",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss",
+      "exit_code": 0,
+      "seconds": 0.026,
+      "stdout": "kernel_oss v0.6.0 (/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss)\n[dev-dependencies]\n\u2514\u2500\u2500 test_framework_oss v0.2.4 (https://github.com/attestify/test-framework-oss.git?tag=0.2.4#3cdd6602)\n",
+      "stderr": ""
+    }
+  ],
+  "NI-Q01": {
+    "result": "passed",
+    "observations": "Example main assertions verify exact ULID::from_parts(1,42), canonical owner@example.com and unchanged identity through real Gateway Response finalization/extraction and local teaching Usecase composition."
+  },
+  "NI-Q02": {
+    "result": "passed",
+    "binary_sha256": "f14bc016d7d4e203430095dbbec89b3cd444f06b1a6204994c8b0896a025bcfe",
+    "generated_manifest_sha256": "8a66461617abbcb1d0542667bac8a888f0a2ca64f88eb8bc75513f10c1e9af84",
+    "generated_lock_sha256": "afe1f0c8c10e9ff9229915a7fdcc6b59daf7fdd71ebe0d882da636244f991105",
+    "observations": "Actual separate-crate binary verifies nonzero exact identity, complete missing/nil Errors and absent provenance, redacted Debug and selected public trait bounds; zero stdout/stderr.",
+    "lock_scope": "Independent temporary lock, not root locked dependency evidence"
+  },
+  "NI-Q03": {
+    "result": "passed",
+    "observations": "All five required package artifacts included, no delivery records included; retained files equal HEAD; 0.6.0 installation/release and unreleased working-source distinction truthful. No external adoption or product issuance claim."
+  },
+  "cleanup": "Workspace absent, verified after cleanup. An AppleDouble sidecar disappeared during initial cleanup; retry ignored only FileNotFoundError. All other cleanup errors would propagate. Scenario runs were not repeated or relabeled.",
+  "component_acceptance_record_maintenance": {
+    "current_sha256": "921360af7749ed012ba8f28019cab63dfd9cb90e742342535b5a207af8f0bc10",
+    "change": "Qualification navigation and the separate-outcome summary now point to accepted qualification and recorded closure. Original component accepting authority/date/statement, 34-file/five-package accepted input scope and exclusions remain unchanged.",
+    "scope_assessment": "Reversing only these two record-navigation/outcome summaries exactly reproduces the component acceptance-record hash captured during execution. Commands, stdout/stderr, results, binary/manifest/lock hashes, date and source-input identities are unchanged. No scenario rerun or new component approval inferred."
+  },
+  "qualification_acceptance_at_execution": "Pending when these procedures executed; subsequent qualification acceptance is owned only by 09-qualification.md, not by this execution output."
+}

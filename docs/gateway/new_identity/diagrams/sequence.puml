@@ -1,0 +1,37 @@
+@startuml
+title Kernel New Identity Gateway - Owned Response contract
+hide footbox
+participant Consumer
+participant "New Identity Gateway\n(sync or async contract)" as Gateway
+participant "Concrete Driver\n(external implementation)" as Driver
+participant "Response finalization\n(Kernel support)" as Finalize
+Consumer -> Gateway: execute() - no Request
+Gateway -> Driver: fulfill the same invocation
+alt existing bounded Driver failure
+  Driver --> Gateway: existing Error + provenance
+  Gateway --> Consumer: unchanged Error
+else prepare success payload
+  Driver -> Finalize: finalize pending typed ULID
+  alt candidate omitted
+    Finalize --> Driver: System / ProcessingFailure\n"A new identity response requires an identity."
+    Driver --> Gateway: same construction Error
+    Gateway --> Consumer: Error; no Response
+  else nil candidate
+    Finalize --> Driver: System / ProcessingFailure\n"A new identity response cannot contain a nil identity."
+    Driver --> Gateway: same construction Error
+    Gateway --> Consumer: Error; no Response
+  else nonzero candidate
+    Finalize --> Driver: finalized Response (same identity)
+    note over Driver
+      Any Driver-owned success commit follows finalization.
+      Its synchronization is outside this Kernel implementation.
+    end note
+    Driver --> Gateway: finalized Response
+    Gateway --> Consumer: finalized Response
+  end
+end
+note over Consumer,Gateway
+  Async completion has the same bounded outcomes.
+  Normal return does not prove durable or network delivery.
+end note
+@enduml

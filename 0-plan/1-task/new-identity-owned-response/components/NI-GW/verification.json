@@ -1,0 +1,810 @@
+{
+  "purpose": "Actual input identity and command output for NI-GW-IR01; source tests only, no component acceptance or composed qualification.",
+  "date": "2026-10-23",
+  "source_revision": "8b019e0066aec82b14cf47487b84ccddf78ea9e3",
+  "state": "identified uncommitted working tree; all 34 governed files individually hashed below",
+  "standards_sha": "f0b884af3e3a68218c8dafaddd8a244eba6532bf",
+  "environment": {
+    "CARGO_INCREMENTAL": "0",
+    "platform": "aarch64-apple-darwin",
+    "scope": "macOS host only; no other platform execution claimed"
+  },
+  "source_inputs": {
+    "NI-F01": {
+      "path": "src/gateway/new_identity/mod.rs",
+      "operation": "modify",
+      "sha256": "a5d7ff8ab066f8100b55631f002d82d7a1026eea3890da91a797c19d6e9fcdde",
+      "before_implementation_sha256": "98e7b76fa4268c45c905d12597015ad28e811c4900f783b272e8ef43f8245220",
+      "targets": "NI-T07\u2013NI-T15"
+    },
+    "NI-F02": {
+      "path": "src/gateway/new_identity/seam.rs",
+      "operation": "create",
+      "sha256": "077716eb3a7746e066f6bb4c34c43847ed167255f3930c83b79b178759aa6d89",
+      "before_implementation_sha256": null,
+      "targets": "NI-T07\u2013NI-T09, NI-T13, NI-T15"
+    },
+    "NI-F03": {
+      "path": "src/gateway/new_identity/response/mod.rs",
+      "operation": "create",
+      "sha256": "903a51ae6921d41520e9b9a8b964fb73d018a7126b83b4da223e7101df9397bd",
+      "before_implementation_sha256": null,
+      "targets": "NI-T01\u2013NI-T06, NI-T10\u2013NI-T13, NI-T16"
+    },
+    "NI-F04": {
+      "path": "src/gateway/new_identity/tests.rs",
+      "operation": "modify",
+      "sha256": "b8a4aa8a605750ea2151dc4bcfb0251fc5b7d8ab01a39191ce7ac67fd84803e4",
+      "before_implementation_sha256": "624aee29f7fbc132b28faf77f54d050357494e7d0cca53a2d9d73e4b1bcd0485",
+      "targets": "NI-T07\u2013NI-T09, NI-T13"
+    },
+    "NI-F05": {
+      "path": "src/gateway/new_identity/response/tests.rs",
+      "operation": "create",
+      "sha256": "8012710c68fae26c1e9d3bdd12c0181588c080d535b338dee20dcaf5332c3887",
+      "before_implementation_sha256": null,
+      "targets": "NI-T01\u2013NI-T06, NI-T10, NI-T11, NI-T16"
+    },
+    "NI-F06": {
+      "path": "src/gateway/identity/mod.rs",
+      "operation": "retain",
+      "sha256": "59e088a880c65e86079cbc827a1377636a8d190ef9e241fa9c9d238ad9c745de",
+      "before_implementation_sha256": "59e088a880c65e86079cbc827a1377636a8d190ef9e241fa9c9d238ad9c745de",
+      "targets": "NI-T14"
+    },
+    "NI-F07": {
+      "path": "src/gateway/identity/tests.rs",
+      "operation": "retain",
+      "sha256": "2133c57db0fb5d61dc6c5becef1795f76b5c155f2dcbdea0bfc7a3e6696b1330",
+      "before_implementation_sha256": "2133c57db0fb5d61dc6c5becef1795f76b5c155f2dcbdea0bfc7a3e6696b1330",
+      "targets": "NI-T14"
+    },
+    "NI-F08": {
+      "path": "tests/new_identity_consumer.rs",
+      "operation": "create",
+      "sha256": "35bfd39e58fbcdc048b5c453b6e723abf565005f90599d54dcd7ad7a806e250b",
+      "before_implementation_sha256": null,
+      "targets": "NI-T07\u2013NI-T09, NI-T11, NI-T13, NI-T16"
+    },
+    "NI-F09": {
+      "path": "tests/new_identity_compile.rs",
+      "operation": "create",
+      "sha256": "a6d6b62d4342f044db3da1ddb6fa4e6df7a530f2e7a5118b8b3ea1fe4610c7f9",
+      "before_implementation_sha256": null,
+      "targets": "NI-T10, NI-T11, NI-T15"
+    },
+    "NI-F10": {
+      "path": "tests/fixtures/new_identity/positive.rs",
+      "operation": "create",
+      "sha256": "1a157d71f651a1d49a906aa0041317cea317dbde190ed1ff4a2ed94ab1033607",
+      "before_implementation_sha256": null,
+      "targets": "NI-T01, NI-T02, NI-T03, NI-T11, NI-T13"
+    },
+    "NI-F11": {
+      "path": "tests/fixtures/new_identity/response_literal.rs",
+      "operation": "create",
+      "sha256": "1cdd742ca22b0f9e78b6942deade891e73d9520a42da50f540068f046b090923",
+      "before_implementation_sha256": null,
+      "targets": "NI-T10"
+    },
+    "NI-F12": {
+      "path": "tests/fixtures/new_identity/response_default.rs",
+      "operation": "create",
+      "sha256": "9396f14a74d9c34e56861d014135129602a10151d64faf361eb56436e4e1b1aa",
+      "before_implementation_sha256": null,
+      "targets": "NI-T10, NI-T11"
+    },
+    "NI-F13": {
+      "path": "tests/fixtures/new_identity/response_mutation.rs",
+      "operation": "create",
+      "sha256": "8d8e4d87e4913775eb3df18a84b73c8983dc4e9e669146734511ef239bb2f2b2",
+      "before_implementation_sha256": null,
+      "targets": "NI-T10, NI-T16"
+    },
+    "NI-F14": {
+      "path": "tests/fixtures/new_identity/raw_ulid_result.rs",
+      "operation": "create",
+      "sha256": "2b1be3ae8e82d51b58a0073874752812b40c8df31549ebbbf3187bbdd244ab50",
+      "before_implementation_sha256": null,
+      "targets": "NI-T15"
+    },
+    "NI-F15": {
+      "path": "tests/fixtures/new_identity/response_copy.rs",
+      "operation": "create",
+      "sha256": "11bd7369716a24be1ea6de268dd9904fdd49338affdb7872bb27955eb94eb94f",
+      "before_implementation_sha256": null,
+      "targets": "NI-T11"
+    },
+    "NI-F16": {
+      "path": "tests/fixtures/new_identity/response_hash.rs",
+      "operation": "create",
+      "sha256": "1970c11fa21321fe445cb111aac4852d590fae70bcaec4cf7e2bb413f6d4279f",
+      "before_implementation_sha256": null,
+      "targets": "NI-T11"
+    },
+    "NI-F17": {
+      "path": "examples/gateway_usecase_composition.rs",
+      "operation": "modify",
+      "sha256": "d339f7351244dc77751b911f21df1392f3817b996bdd9e1a28f4cf9c059a955b",
+      "before_implementation_sha256": "81f91c17605b493660d5ec03faedb43c35606533b74745358eceaf265d0d0373",
+      "targets": "NI-T07, NI-T15"
+    },
+    "NI-F18": {
+      "path": "docs/gateway/new_identity/README.md",
+      "operation": "modify",
+      "sha256": "af962e213a8803c6e869618664ae06a839b95a550ed1271a2babdb653d9fb0ce",
+      "before_implementation_sha256": "668b217ac7bf183508eea989583edae2f60fa39802933ccd77dff82219e5c930",
+      "targets": "NI-T01\u2013NI-T18"
+    },
+    "NI-F19": {
+      "path": "docs/README.md",
+      "operation": "modify",
+      "sha256": "e8eb02a5e013d4e9094cab8b27d645012922b5fe926129343b5d42be50c5ff7b",
+      "before_implementation_sha256": "87664636239fc5d122ddd2f52c06f30c9adfb77b3aabff68611cb9d8c665e4d2",
+      "targets": "NI-T15, NI-T18"
+    },
+    "NI-F20": {
+      "path": "docs/kernel-catalog.md",
+      "operation": "modify",
+      "sha256": "cf28773c3b4bd03d114e7a94ce2a91c00e08e75754f84ddd98f852a21ac5e99c",
+      "before_implementation_sha256": "a5ea53d4b0cea468b04298d4a9c95d991c6dcddc61e4474d8aa95560bdc1fe87",
+      "targets": "NI-T13\u2013NI-T15, NI-T18"
+    },
+    "NI-F21": {
+      "path": "docs/testing.md",
+      "operation": "modify",
+      "sha256": "f6c4dd12a114ed381ddf05d62d46765c251075a6d87dff8974d266754a377151",
+      "before_implementation_sha256": "4839bdca57b664164082d46219777d35e49de5dbf0d5075a7c3d814c2e341dfb",
+      "targets": "NI-T10, NI-T14, NI-T15"
+    },
+    "NI-F22": {
+      "path": "README.md",
+      "operation": "modify",
+      "sha256": "99bb2a5a58a7323949c505a907b2c1f4039ad53aea02a02e73495723393402f4",
+      "before_implementation_sha256": "0406142fe141ae1d95887d759c93e60a0a25ad2a1b61ab76d497304a13bcbdd0",
+      "targets": "NI-T15, NI-T18"
+    },
+    "NI-F23": {
+      "path": "CHANGELOG.md",
+      "operation": "modify",
+      "sha256": "d45038dd387153e28c80f653c3993972ec16507d6bb3a2a044b63d99afd0a3ba",
+      "before_implementation_sha256": "fe6966f8a35b52223f1cffb20a32c7c063824d6eef37ad51b6d25a5060d3583e",
+      "targets": "NI-T14, NI-T15, NI-T18"
+    },
+    "NI-F24": {
+      "path": "Cargo.toml",
+      "operation": "modify",
+      "sha256": "6cb3039839867fbb37c5b4123a291bba9f85fa789ac2c5857fa40b49941f31c8",
+      "before_implementation_sha256": "9b3efc1b8e72a510166febe08509a3bf835cb55d886d43afcc5caa8ef1d9e40a",
+      "targets": "NI-T13, NI-T18"
+    },
+    "NI-F25": {
+      "path": "Cargo.lock",
+      "operation": "retain",
+      "sha256": "9c9c64da4ad8db6fa588ddcf7970dd11b31f426ce51e143bd6f9eee0d3ef880c",
+      "before_implementation_sha256": "9c9c64da4ad8db6fa588ddcf7970dd11b31f426ce51e143bd6f9eee0d3ef880c",
+      "targets": "NI-T13, NI-T14"
+    },
+    "NI-F26": {
+      "path": "src/gateway/mod.rs",
+      "operation": "retain",
+      "sha256": "8d3d5a49ebc55e01adc04e871703aa59dff42e336357a9ed6e0fe67971a98458",
+      "before_implementation_sha256": "8d3d5a49ebc55e01adc04e871703aa59dff42e336357a9ed6e0fe67971a98458",
+      "targets": "NI-T13, NI-T14"
+    },
+    "NI-F27": {
+      "path": "src/response/mod.rs",
+      "operation": "retain",
+      "sha256": "7faf25e9f448e9e439d553cafea3136be5ce8e2838036c879ceff18d59d0493e",
+      "before_implementation_sha256": "7faf25e9f448e9e439d553cafea3136be5ce8e2838036c879ceff18d59d0493e",
+      "targets": "NI-T13, NI-T14"
+    },
+    "NI-F28": {
+      "path": "src/ulid/mod.rs",
+      "operation": "retain",
+      "sha256": "076fe00a388411605d043051b016512d199971b7c537a15e8a26f68d6631c9f4",
+      "before_implementation_sha256": "076fe00a388411605d043051b016512d199971b7c537a15e8a26f68d6631c9f4",
+      "targets": "NI-T13, NI-T14"
+    },
+    "NI-F29": {
+      "path": "src/error/mod.rs",
+      "operation": "retain",
+      "sha256": "631424068409ba14ca9907d1eb8fa59e1d2beee48fcea0b7ed429b78ef8ed326",
+      "before_implementation_sha256": "631424068409ba14ca9907d1eb8fa59e1d2beee48fcea0b7ed429b78ef8ed326",
+      "targets": "NI-T13, NI-T14"
+    },
+    "NI-F30": {
+      "path": "src/gateway/new_identity/tests/value/mod.rs",
+      "operation": "create",
+      "sha256": "36ab76edeef3c0fb97f495ada8753f946e6acdbbdc473af38ccaa75b9daf6157",
+      "before_implementation_sha256": null,
+      "targets": "NI-T07\u2013NI-T09, NI-T13"
+    },
+    "NI-F31": {
+      "path": "src/gateway/new_identity/tests/value/static_new_identity_gateway/mod.rs",
+      "operation": "create",
+      "sha256": "3b1ba0032d95bd2948efaea0b8b609e8fd534804eae085299b0b36c7b1765765",
+      "before_implementation_sha256": null,
+      "targets": "NI-T07, NI-T09, NI-T13"
+    },
+    "NI-F32": {
+      "path": "src/gateway/new_identity/tests/value/static_new_identity_gateway/tests.rs",
+      "operation": "create",
+      "sha256": "18b114c37256c61698a710ad18a8b3239a7a62cab835f33f97b5f22d00fe5a05",
+      "before_implementation_sha256": null,
+      "targets": "NI-T07, NI-T09"
+    },
+    "NI-F33": {
+      "path": "src/gateway/new_identity/tests/value/async_static_new_identity_gateway/mod.rs",
+      "operation": "create",
+      "sha256": "7639fffcd4705126def6a215371149e87a49e5ec51258f7a954933cabd0c3674",
+      "before_implementation_sha256": null,
+      "targets": "NI-T08, NI-T09, NI-T13"
+    },
+    "NI-F34": {
+      "path": "src/gateway/new_identity/tests/value/async_static_new_identity_gateway/tests.rs",
+      "operation": "create",
+      "sha256": "827cb7283eee99adf1f0c9388c7d0ad6253328a1abdf111385d8994501c39649",
+      "before_implementation_sha256": null,
+      "targets": "NI-T08, NI-T09"
+    }
+  },
+  "blueprint_package_inputs": {
+    "docs/gateway/new_identity/README.md": "af962e213a8803c6e869618664ae06a839b95a550ed1271a2babdb653d9fb0ce",
+    "docs/gateway/new_identity/blueprint.md": "f8a2379c532fe9dad87e3314d605ebdc0646aa04fab4e204a2cc04f9811c7180",
+    "docs/gateway/new_identity/blueprint.toml": "66b05645f17196b0ecc2e486ee1b18ea88a0133f3356afa3cc24dcb71e880ba0",
+    "docs/gateway/new_identity/diagrams/sequence.puml": "d591511dd521b21df2d940e1465134d793fc4d1d0d30fdb7ecc681e6d100346f",
+    "docs/gateway/new_identity/diagrams/sequence.svg": "d63d0fc77860d813a9e74e62153e8e31031e969cfec106d1fe55e66907072df0"
+  },
+  "commands": [
+    {
+      "name": "fmt",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.721,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "all-targets",
+      "command": [
+        "cargo",
+        "test",
+        "--all-targets",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 11.577,
+      "stdout": "\nrunning 535 tests\ntest algorithms::os_home_directory_tests::retrieve_from_env_home_success ... ok\ntest algorithms::os_home_directory_tests::retrieve_from_env_missing_error ... ok\ntest algorithms::os_home_directory_tests::retrieve_from_env_userprofile_success ... ok\ntest algorithms::signature_algorithm_tests::signature::try_new_empty_string_error ... ok\ntest algorithms::signature_algorithm_tests::signature::try_from_no_last_bracket_error ... ok\ntest algorithms::signature_algorithm_tests::signature::try_from_backwards_brackets ... ok\ntest algorithms::signature_algorithm_tests::signature::try_from_no_brackets_error ... ok\ntest algorithms::signature_algorithm_tests::signature::try_from_no_first_bracket_error ... ok\ntest algorithms::signature_algorithm_tests::signature_type::new_signature_type_sha256_from_str ... ok\ntest error::tests::error_clear_from_absent_provenance_success ... ok\ntest algorithms::signature_algorithm_tests::signature_type::new_signature_type_error_from_str ... ok\ntest error::tests::error_clear_from_current_only_provenance_success ... ok\ntest algorithms::signature_algorithm_tests::signature_type::sha256_display_success ... ok\ntest algorithms::signature_algorithm_tests::signature::try_from_no_algorithm_error ... ok\ntest error::tests::error_attach_from_absent_provenance_success ... ok\ntest algorithms::signature_algorithm_tests::signature::try_from_success ... ok\ntest algorithms::signature_algorithm_tests::signature::try_from_unsupported_algorithm_error ... ok\ntest error::tests::error_attach_when_provenance_present_error ... ok\ntest algorithms::signature_algorithm_tests::signature::try_from_empty_signature_error ... ok\ntest algorithms::signature_algorithm_tests::signature::try_new_success ... ok\ntest error::tests::error_clear_from_current_plus_origin_provenance_success ... ok\ntest error::tests::error_constructors_start_without_provenance_success ... ok\ntest error::tests::error_derive_from_current_only_provenance_success ... ok\ntest error::tests::error_derive_when_origin_present_error ... ok\ntest error::tests::error_derive_when_provenance_absent_error ... ok\ntest error::tests::error_distinct_current_provenance_inequality_success ... ok\ntest error::tests::error_distinct_origin_provenance_inequality_success ... ok\ntest error::tests::error_full_state_equality_success ... ok\ntest error::tests::provenance_code_disallowed_character_error ... ok\ntest error::tests::provenance_code_empty_error ... ok\ntest error::tests::provenance_code_invalid_first_character_error ... ok\ntest error::tests::provenance_code_length_violation_error ... ok\ntest error::tests::provenance_code_lower_and_upper_bounds_success ... ok\ntest error::tests::provenance_code_non_ascii_error ... ok\ntest error::tests::provenance_descriptor_infallible_construction_success ... ok\ntest error::tests::provenance_namespace_disallowed_character_error ... ok\ntest error::tests::provenance_namespace_empty_segment_error ... ok\ntest error::tests::provenance_namespace_invalid_first_character_error ... ok\ntest error::tests::provenance_namespace_lower_bound_and_permitted_characters_success ... ok\ntest error::tests::provenance_namespace_non_ascii_segment_error ... ok\ntest error::tests::provenance_namespace_overlong_segment_error ... ok\ntest error::tests::provenance_namespace_too_few_segments_error ... ok\ntest error::tests::provenance_namespace_too_long_error ... ok\ntest error::tests::provenance_namespace_too_many_segments_error ... ok\ntest error::tests::provenance_namespace_too_short_error ... ok\ntest error::tests::provenance_namespace_upper_bound_eight_segments_success ... ok\ntest error::tests::provenance_schema_version_bounds_success ... ok\ntest error::tests::provenance_schema_version_zero_error ... ok\ntest gateway::current_utc_timestamp::tests::async_execute_through_marker_seam_returns_current_utc_timestamp_success ... ok\ntest gateway::current_utc_timestamp::tests::execute_through_marker_seam_returns_current_utc_timestamp_success ... ok\ntest gateway::directory_list::tests::retrieve_directory_path_alias_success ... ok\ntest gateway::file_data::tests::async_execute_through_marker_seam_returns_file_data_success ... ok\ntest gateway::file_data::tests::execute_through_marker_seam_returns_file_data_success ... ok\ntest gateway::file_data::tests::request_builder_accepts_valid_file_path_success ... ok\ntest gateway::file_data::tests::request_builder_rejects_missing_file_path_error ... ok\ntest gateway::file_data_gateway::tests::file_data_gateway_alias_success ... ok\ntest gateway::identity::tests::clone_box_success ... ok\ntest gateway::identity::tests::generate_success ... ok\ntest gateway::new_identity::response::tests::builder_debug_redacted_in_each_state_success ... ok\ntest gateway::new_identity::response::tests::builder_entry_points_reject_missing_identity_error ... ok\ntest gateway::new_identity::response::tests::cloned_empty_builder_error ... ok\ntest gateway::new_identity::response::tests::cloned_nil_builder_error ... ok\ntest gateway::new_identity::response::tests::cloned_valid_builder_is_independent_success ... ok\ntest gateway::new_identity::response::tests::copied_identity_cannot_mutate_response_success ... ok\ntest gateway::new_identity::response::tests::distinct_response_values_are_unequal_success ... ok\ntest gateway::new_identity::response::tests::later_nil_candidate_replaces_valid_error ... ok\ntest gateway::new_identity::response::tests::later_valid_candidate_replaces_nil_success ... ok\ntest gateway::new_identity::response::tests::later_valid_candidate_replaces_valid_success ... ok\ntest gateway::new_identity::response::tests::nil_identity_error ... ok\ntest gateway::new_identity::response::tests::nonzero_boundaries_preserved_success ... ok\ntest gateway::new_identity::response::tests::response_clone_preserves_equality_success ... ok\ntest gateway::new_identity::response::tests::response_debug_redacted_success ... ok\ntest gateway::new_identity::tests::execute_returns_new_identity_success ... ok\ntest gateway::new_identity::tests::execute_returns_new_identity_success_async ... ok\ntest gateway::new_identity::tests::preserves_provenance_error ... ok\ntest gateway::new_identity::tests::preserves_provenance_error_async ... ok\ntest gateway::new_identity::tests::trait_object_execute_returns_new_identity_success ... ok\ntest gateway::file_data::tests::request_builder_rejects_whitespace_file_path_error ... ok\ntest gateway::new_identity::tests::value::async_static_new_identity_gateway::tests::configured_failure_preserved_error_async ... ok\ntest gateway::new_identity::tests::value::async_static_new_identity_gateway::tests::configured_response_is_repeatable_success_async ... ok\ntest gateway::logger::tests::logger_methods_success ... ok\ntest gateway::new_identity::tests::value::static_new_identity_gateway::tests::configured_response_is_repeatable_success ... ok\ntest gateway::retrieve_directory_path::tests::async_execute_through_marker_seam_returns_directory_path_success ... ok\ntest gateway::retrieve_directory_path::tests::execute_through_marker_seam_returns_directory_path_success ... ok\ntest gateway::retrieve_directory_path::tests::request_builder_rejects_missing_directory_key_error ... ok\ntest gateway::retrieve_directory_path::tests::request_builder_rejects_whitespace_directory_key_error ... ok\ntest gateway::tests::async_gateway_allows_unit_response_success ... ok\ntest gateway::tests::async_request_gateway_allows_unit_response_success ... ok\ntest gateway::tests::sync_gateway_allows_unit_response_success ... ok\ntest gateway::tests::sync_request_gateway_allows_unit_response_success ... ok\ntest gateway::utc_timestamp::tests::clone_box_success ... ok\ntest gateway::utc_timestamp::tests::now_success ... ok\ntest gateway::write_log_entry::tests::async_execute_through_marker_seam_writes_log_entry_success ... ok\ntest gateway::new_identity::tests::value::static_new_identity_gateway::tests::configured_failure_preserved_error ... ok\ntest gateway::write_log_entry::tests::execute_through_marker_seam_writes_log_entry_success ... ok\ntest gateway::write_log_entry::tests::request_builder_accepts_all_log_levels_success ... ok\ntest gateway::write_log_entry::tests::request_builder_preserves_message_and_error_success ... ok\ntest gateway::write_log_entry::tests::request_builder_rejects_missing_level_error ... ok\ntest gateway::write_log_entry::tests::request_builder_rejects_missing_message_error ... ok\ntest gateway::write_log_entry::tests::request_builder_rejects_whitespace_context_error ... ok\ntest gateway::write_log_entry::tests::request_builder_rejects_whitespace_message_error ... ok\ntest logging::no_op_logger::tests::borrowed_source_can_change_and_expire_success ... ok\ntest logging::no_op_logger::tests::error_accepts_text_boundaries_success ... ok\ntest logging::no_op_logger::tests::info_accepts_text_boundaries_success ... ok\ntest logging::no_op_logger::tests::new_and_default_construct_usable_no_ops_success ... ok\ntest logging::no_op_logger::tests::concurrent_shared_calls_return_normally_success ... ok\ntest logging::no_op_logger::tests::repeated_calls_return_normally_success ... ok\ntest logging::no_op_logger::tests::warn_accepts_text_boundaries_success ... ok\ntest ulid::base32_tests::chars_success ... ok\ntest ulid::base32_tests::length_success ... ok\ntest ulid::base32_tests::lookup_table_success ... ok\ntest ulid::base32_tests::valid_chars_success ... ok\ntest ulid::ulid_tests::default_is_nil_success ... ok\ntest ulid::ulid_tests::display_success ... ok\ntest ulid::ulid_tests::increment_overflow_error ... ok\ntest ulid::ulid_tests::increment_success ... ok\ntest ulid::ulid_tests::into_string_success ... ok\ntest ulid::ulid_tests::static_success ... ok\ntest usecase::tests::async_request_use_case_allows_unit_response_success ... ok\ntest usecase::tests::async_use_case_allows_unit_response_success ... ok\ntest usecase::tests::sync_request_use_case_allows_unit_response_success ... ok\ntest usecase::tests::sync_use_case_allows_unit_response_success ... ok\ntest usecase_event_handler::no_op::tests::explicit_constructors_return_unit_success ... ok\ntest usecase_event_handler::no_op::tests::repeated_calls_drop_each_input_before_return_success ... ok\ntest usecase_event_handler::no_op::tests::concurrent_shared_calls_release_all_inputs_success ... ok\ntest values::datetime::utc_timestamp::tests::builder_override_last_call_success ... ok\ntest values::datetime::utc_timestamp::tests::from_millis_success ... ok\ntest values::datetime::utc_timestamp::tests::from_nanos_success ... ok\ntest values::datetime::utc_timestamp::tests::missing_value_error ... ok\ntest values::datetime::utc_timestamp::tests::ms_at_u64_max_success ... ok\ntest values::datetime::utc_timestamp::tests::non_multiple_truncation_behavior_success ... ok\ntest values::datetime::utc_timestamp::tests::ns_causes_seconds_wrap_to_zero_success ... ok\ntest values::datetime::utc_timestamp::tests::ns_triggers_millis_cap_success ... ok\ntest values::datetime::utc_timestamp::tests::small_ns_yields_zero_millis_and_seconds_success ... ok\ntest values::directory::directory_list::tests::directory_list_add_duplicate_path_name_error ... ok\ntest values::directory::directory_list::tests::directory_list_add_empty_path_error ... ok\ntest values::directory::directory_list::tests::directory_list_add_empty_path_name_error ... ok\ntest values::directory::directory_list::tests::directory_list_add_multiple_success ... ok\ntest values::directory::directory_list::tests::directory_list_add_success ... ok\ntest values::directory::directory_list::tests::directory_list_default_success ... ok\ntest values::directory::directory_list::tests::directory_list_from_empty_hashmap_success ... ok\ntest values::directory::directory_list::tests::directory_list_from_empty_vec_error ... ok\ntest values::directory::directory_list::tests::directory_list_from_vec_success ... ok\ntest values::datetime::start_time::tests::to_string_success ... ok\ntest values::datetime::start_time::tests::try_from_success ... ok\ntest values::datetime::start_time::tests::try_from_zero_error ... ok\ntest values::directory::directory_list::tests::directory_list_from_hashmap_success ... ok\ntest values::datetime::start_time::tests::now_success ... ok\ntest values::datetime::start_time::tests::time_accessor_success ... ok\ntest values::datetime::start_time::tests::from_success ... ok\ntest values::directory::directory_list::tests::directory_list_get_not_found_error ... ok\ntest values::directory::directory_list::tests::directory_list_get_success ... ok\ntest values::directory::directory_list::tests::try_merge_duplicate_path_name_error ... ok\ntest values::directory::directory_list::tests::try_merge_success ... ok\ntest values::directory::name::tests::from_success ... ok\ntest values::file_system::file_name::tests::empty_name_error ... ok\ntest values::file_system::file_name::tests::dot_or_dot_dot_error ... ok\ntest values::file_system::file_name::tests::invalid_characters_error ... ok\ntest values::file_system::file_name::tests::invalid_start_character_error ... ok\ntest values::file_system::file_name::tests::trims_whitespace_success ... ok\ntest values::file_system::file_name::tests::valid_names_success ... ok\ntest values::nrn::filepath_codec::tests::decode_error_bad_nrn ... ok\ntest values::nrn::filepath_codec::tests::decode_success ... ok\ntest values::nrn::filepath_codec::tests::encode_success ... ok\ntest values::nrn::tests::from_str_empty_error ... ok\ntest values::nrn::tests::from_str_invalid_nss_error ... ok\ntest values::nrn::tests::from_str_missing_nss_error ... ok\ntest values::nrn::tests::from_str_success ... ok\ntest values::nrn::tests::from_str_wrong_nid_error ... ok\ntest values::nrn::tests::from_str_wrong_scheme_error ... ok\ntest values::nrn::tests::missing_nid_error ... ok\ntest values::nrn::tests::new_nid_empty_error ... ok\ntest values::nrn::tests::new_nid_first_char_not_alphabetical_error ... ok\ntest values::nrn::tests::new_nid_invalid_character_error ... ok\ntest values::nrn::tests::new_nid_success ... ok\ntest values::nrn::tests::new_nid_too_long_error ... ok\ntest values::nrn::tests::new_nss_non_ascii_error ... ok\ntest values::nrn::tests::new_nss_success ... ok\ntest values::nrn::tests::new_nss_whitespace_error ... ok\ntest values::nrn::tests::procedure_display_success ... ok\ntest values::nrn::tests::sourcecode_display_success ... ok\ntest values::nrn::tests::supported_nid_success ... ok\ntest values::specification::api_version::tests::from_str_api_version_success ... ok\ntest values::specification::api_version::tests::major_minor_patch_accessors_success ... ok\ntest values::specification::api_version::tests::new_api_version_empty_error ... ok\ntest values::specification::api_version::tests::new_api_version_success ... ok\ntest values::specification::assurance_procedure::action::tests::bad_evidence_file_path_error ... ok\ntest values::specification::assurance_procedure::action::tests::bad_long_description_error ... ok\ntest values::specification::assurance_procedure::action::tests::bad_name_error ... ok\ntest values::specification::assurance_procedure::action::tests::bad_short_description_error ... ok\ntest values::specification::assurance_procedure::action::tests::bad_test_file_path_error ... ok\ntest values::specification::assurance_procedure::action::tests::default_builder_success ... ok\ntest values::specification::assurance_procedure::action::tests::new_success ... ok\ntest values::specification::assurance_procedure::action::tests::no_evidence_file_path_error ... ok\ntest values::specification::assurance_procedure::action::tests::no_long_description_error ... ok\ntest values::specification::assurance_procedure::action::tests::no_name_error ... ok\ntest values::specification::assurance_procedure::action::tests::no_short_description_error ... ok\ntest values::specification::assurance_procedure::action::tests::no_test_file_path_error ... ok\ntest values::specification::assurance_procedure::activities::tests::add_action_without_existing_activity_error ... ok\ntest values::specification::assurance_procedure::activities::tests::add_activity_error ... ok\ntest values::specification::assurance_procedure::activities::tests::add_activity_success ... ok\ntest values::specification::assurance_procedure::activities::tests::add_activity_when_activity_exists_success ... ok\ntest values::specification::assurance_procedure::activities::tests::add_duplicate_activity_to_existing_activity_without_duplication_success ... ok\ntest values::specification::assurance_procedure::activities::tests::default_activities_success ... ok\ntest values::specification::assurance_procedure::activities::tests::merge_activity_success ... ok\ntest values::specification::assurance_procedure::activities::tests::merge_duplicate_activities_without_duplication_success ... ok\ntest values::specification::assurance_procedure::activity::tests::activity_add_expected_evidence_invalid_error ... ok\ntest values::specification::assurance_procedure::activity::tests::activity_add_expected_evidence_success ... ok\ntest values::specification::api_version::tests::new_api_version_invalid_major_error ... ok\ntest values::specification::api_version::tests::new_api_version_invalid_minor_error ... ok\ntest values::specification::api_version::tests::new_api_version_invalid_input_error ... ok\ntest values::specification::api_version::tests::new_api_version_invalid_patch_error ... ok\ntest values::specification::assurance_procedure::activity::tests::add_activity_success ... ok\ntest values::specification::assurance_procedure::activity::tests::new_activity_invalid_name_error ... ok\ntest values::specification::assurance_procedure::activity::tests::new_activity_invalid_short_description_error ... ok\ntest values::specification::assurance_procedure::activity::tests::new_activity_long_description_error ... ok\ntest values::specification::assurance_procedure::activity::tests::new_success ... ok\ntest values::specification::assurance_procedure::artifact::tests::new_artifact_invalid_metadata_error ... ok\ntest values::specification::assurance_procedure::artifact::tests::new_artifact_invalid_name_error ... ok\ntest values::specification::assurance_procedure::artifact::tests::new_artifact_success ... ok\ntest values::specification::assurance_procedure::artifacts::tests::add_artifact_already_exists_error ... ok\ntest values::specification::assurance_procedure::artifacts::tests::add_artifact_success ... ok\ntest values::specification::assurance_procedure::artifacts::tests::merge_artifact_already_exists_error ... ok\ntest values::specification::assurance_procedure::artifacts::tests::merge_artifact_success ... ok\ntest values::specification::assurance_procedure::procedure::tests::new_procedure_invalid_long_description_error ... ok\ntest values::specification::assurance_procedure::procedure::tests::new_procedure_invalid_nrn_error ... ok\ntest values::specification::assurance_procedure::procedure::tests::new_procedure_invalid_short_description_error ... ok\ntest values::specification::assurance_procedure::procedure::tests::new_procedure_success ... ok\ntest values::specification::assurance_report::action::tests::builder_ensure_use_overrides_str_success ... ok\ntest values::specification::assurance_report::action::tests::builder_invalid_evidence_file_path_error ... ok\ntest values::specification::assurance_report::action::tests::builder_invalid_evidence_file_signature_error ... ok\ntest values::specification::assurance_report::action::tests::builder_invalid_name_error ... ok\ntest values::specification::assurance_report::action::tests::builder_invalid_outcome_error ... ok\ntest values::specification::assurance_report::action::tests::builder_invalid_reason_error ... ok\ntest values::specification::assurance_report::action::tests::builder_invalid_test_file_path_error ... ok\ntest values::specification::assurance_report::action::tests::builder_invalid_test_file_signature_error ... ok\ntest values::specification::assurance_report::action::tests::builder_str_only_success ... ok\ntest values::specification::assurance_report::action::tests::builder_use_only_success ... ok\ntest values::specification::assurance_report::action::tests::default_builder_success ... ok\ntest values::specification::assurance_report::activities::tests::add_action_error_invalid_activity_name ... ok\ntest values::specification::assurance_report::activities::tests::add_action_to_empty_activities_success ... ok\ntest values::specification::assurance_report::activities::tests::add_action_to_existing_activities_success ... ok\ntest values::specification::assurance_report::activities::tests::add_action_with_new_activity_success ... ok\ntest values::specification::assurance_report::activities::tests::default_builder_success ... ok\ntest values::specification::assurance_report::activities::tests::add_single_activity_success ... ok\ntest values::specification::assurance_report::activities::tests::add_activity_with_existing_activity_name_success ... ok\ntest values::specification::assurance_report::activities::tests::success ... ok\ntest values::specification::assurance_report::activities::tests::add_activity_with_same_name_actions_error ... ok\ntest values::specification::assurance_report::activity::tests::add_action_success ... ok\ntest values::specification::assurance_report::activity::tests::builder_success ... ok\ntest values::specification::assurance_report::activity::tests::builder_use_override_success ... ok\ntest values::specification::assurance_report::activity::tests::add_many_actions_success ... ok\ntest values::specification::assurance_report::activity::tests::default_builder_success ... ok\ntest values::specification::assurance_procedure::artifact::tests::new_artifact_invalid_description_error ... ok\ntest values::specification::assurance_report::activity::tests::invalid_name_error ... ok\ntest values::specification::assurance_report::activity::tests::duplicate_action_error ... ok\ntest values::specification::assurance_report::activity::tests::invalid_no_name_error ... ok\ntest values::specification::assurance_report::additional_information::tests::add_duplicate_success ... ok\ntest values::specification::assurance_report::additional_information::tests::add_error ... ok\ntest values::specification::assurance_report::additional_information::tests::add_success ... ok\ntest values::specification::assurance_report::additional_information::tests::default_builder_success ... ok\ntest values::specification::assurance_report::signed_file::tests::new_error_empty_file_path ... ok\ntest values::specification::assurance_report::signed_file::tests::new_success ... ok\ntest values::specification::assurance_report::summary::tests::default_summary ... ok\ntest values::specification::assurance_report::summary::tests::summary_accessors_success ... ok\ntest values::specification::assurance_report::summary::tests::summary_of_success_outcome_inconclusive_with_at_least_one_error ... ok\ntest values::specification::assurance_report::summary::tests::summary_of_success_outcome_inconclusive_with_at_least_one_fail ... ok\ntest values::specification::description::tests::new_description_empty_error ... ok\ntest values::specification::assurance_report::summary::tests::summary_of_success_outcome_inconclusive_with_at_least_one_inconclusive ... ok\ntest values::specification::assurance_report::summary::tests::summary_of_success_outcome_pass ... ok\ntest values::specification::description::tests::new_description_success ... ok\ntest values::specification::description::tests::new_description_trim_carriage_return_success ... ok\ntest values::specification::description::tests::new_description_trim_newlines_success ... ok\ntest values::specification::description::tests::new_description_trim_tabs_success ... ok\ntest values::specification::description::tests::new_description_trim_whitespace_success ... ok\ntest values::specification::file_path::tests::default_success ... ok\ntest values::specification::file_path::tests::from_success ... ok\ntest values::specification::file_path::tests::try_from_missing_value_error ... ok\ntest values::specification::file_path::tests::try_from_success ... ok\ntest values::specification::kind::tests::assurance_procedure_to_string_success ... ok\ntest values::specification::kind::tests::assurance_report_to_string_success ... ok\ntest values::specification::kind::tests::new_kind_empty_error ... ok\ntest values::specification::kind::tests::new_kind_invalid_input_error ... ok\ntest values::specification::kind::tests::new_kind_success ... ok\ntest values::specification::metadata::tests::add_invalid_key_error ... ok\ntest values::specification::metadata::tests::add_invalid_value_error ... ok\ntest values::specification::metadata::tests::add_key_too_long_error ... ok\ntest values::specification::metadata::tests::add_to_metadata_success ... ok\ntest values::specification::metadata::tests::add_value_too_long_error ... ok\ntest values::specification::metadata::tests::data_accessor_success ... ok\ntest values::specification::metadata::tests::get_metadata_value_success ... ok\ntest values::specification::metadata::tests::get_missing_metadata_value_success ... ok\ntest values::specification::metadata::tests::new_metadata_success ... ok\ntest values::specification::metadata::tests::remove_a_key_that_does_not_exist_success ... ok\ntest values::specification::metadata::tests::remove_from_metadata_success ... ok\ntest values::specification::metadata::tests::upsert_invalid_key_error ... ok\ntest values::specification::metadata::tests::upsert_invalid_value_error ... ok\ntest values::specification::metadata::tests::upsert_metadata_success ... ok\ntest values::specification::metadata::tests::upsert_new_metadata_key_success ... ok\ntest values::specification::name::tests::empty_name_error ... ok\ntest values::specification::name::tests::leading_dash_error ... ok\ntest values::specification::name::tests::lowercase_capital_letters_success ... ok\ntest values::specification::name::tests::new_name_success ... ok\ntest values::specification::name::tests::spaces_error ... ok\ntest values::specification::name::tests::special_character_error ... ok\ntest values::specification::name::tests::trailing_dash_error ... ok\ntest values::specification::outcome::tests::default_outcome_success ... ok\ntest values::specification::outcome::tests::error_to_string_success ... ok\ntest values::specification::outcome::tests::fail_to_string_success ... ok\ntest values::specification::outcome::tests::inconclusive_to_string_success ... ok\ntest values::specification::outcome::tests::new_outcome_empty_error ... ok\ntest values::specification::outcome::tests::new_outcome_invalid_input_error ... ok\ntest values::specification::outcome::tests::new_outcome_success ... ok\ntest values::specification::outcome::tests::pass_to_string_success ... ok\ntest values::specification::outcome::tests::uppercase_input_success ... ok\ntest usecase_event_handler::no_op::tests::destructor_panic_propagates ... ok\ntest values::specification::procedure::tests::new_procedure_directory_path_ends_with_dash_error ... ok\ntest values::specification::procedure::tests::new_procedure_contiguous_slashes_error ... ok\ntest values::specification::procedure::tests::new_procedure_directory_path_ends_with_slash_error ... ok\ntest values::specification::procedure::tests::new_procedure_directory_path_invalid_character_error ... ok\ntest values::specification::procedure::tests::new_procedure_invalid_repository_error ... ok\ntest values::specification::procedure::tests::new_procedure_directory_path_starts_with_dash_error ... ok\ntest values::specification::procedure::tests::new_procedure_root_directory_success ... ok\ntest values::specification::repository_link::tests::apply_default_scheme_success ... ok\ntest values::specification::repository_link::tests::apply_default_scheme_with_scheme_seperator_only_success ... ok\ntest values::specification::repository_link::tests::invalid_default_scheme_not_in_allowed_error ... ok\ntest values::specification::repository_link::tests::no_allowed_schema_provided_error ... ok\ntest values::specification::repository_link::tests::empty_default_scheme_error ... ok\ntest values::specification::procedure::tests::new_procedure_directory_path_starts_with_slash_error ... ok\ntest values::specification::repository_link::tests::malformed_repo_link_error ... ok\ntest values::specification::procedure::tests::new_procedure_success ... ok\ntest values::specification::procedure::tests::new_procedure_empty_directory_success ... ok\ntest values::specification::repository_link::tests::no_default_scheme_provided_error ... ok\ntest values::specification::repository_link::tests::no_repo_link_error ... ok\ntest values::specification::repository_link::tests::automatic_diagnostics_are_redacted_success ... ok\ntest values::specification::repository_link::tests::repo_link_whitespace_error ... ok\ntest values::specification::repository_link::tests::unallowed_repo_link_scheme_error ... ok\ntest values::specification::repository_link::tests::build_success ... ok\ntest values::specification::short_description::tests::new_short_description_empty_error ... ok\ntest values::specification::short_description::tests::new_short_description_success ... ok\ntest values::specification::short_description::tests::short_description_too_long_error ... ok\ntest values::specification::subject::tests::new_subject_error_handle_nrn_error ... ok\ntest values::specification::subject::tests::new_subject_error_handle_subject_id_error ... ok\ntest values::specification::subject::tests::new_subject_success ... ok\ntest values::specification::subject_id::tests::new_subject_id_empty_error ... ok\ntest values::specification::subject_id::tests::new_subject_id_max_length_error ... ok\ntest values::specification::subject_id::tests::new_subject_id_not_alphanumeric_error ... ok\ntest values::specification::subject_id::tests::new_subject_id_success ... ok\ntest values::specification::v1_0_0::assurance_procedure::tests::builder_error_invalid_api_version ... ok\ntest values::specification::v1_0_0::assurance_procedure::tests::builder_error_add_artifact_duplicate_artifact ... ok\ntest values::specification::v1_0_0::assurance_procedure::tests::builder_error_invalid_procedure_description ... ok\ntest values::specification::v1_0_0::assurance_procedure::tests::builder_error_invalid_procedure_nrn ... ok\ntest values::specification::v1_0_0::assurance_procedure::tests::builder_error_invalid_procedure_short ... ok\ntest values::specification::v1_0_0::assurance_procedure::tests::builder_error_missing_api_version ... ok\ntest values::specification::v1_0_0::assurance_procedure::tests::builder_error_missing_nrn ... ok\ntest values::specification::v1_0_0::assurance_procedure::tests::default_builder_success ... ok\ntest values::specification::v1_0_0::assurance_procedure::tests::new_builder ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_bad_metadata_error ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_bad_procedure_repository_error ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_bad_subject_id_error ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_bad_subject_nrn_error ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_bad_activity_name_error ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_bad_procedure_directory_error ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_no_procedure_repository_error ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_no_procedure_directory_error ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_no_action_call_success ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_no_subject_id_error ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_no_additional_information_success ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_no_subject_nrn_error ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_no_action_or_activity_call_success ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_no_metadata_success ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_additional_information_empty_string_error ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_multiple_metadata_activities_actions_and_additional_information_success ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_no_activity_call_success ... ok\ntest values::strings::tests::remove_all_whitespace_success ... ok\ntest values::text::block::tests::compare_equal_blocks_success ... ok\ntest values::text::block::tests::compare_different_blocks_success ... ok\ntest values::text::block::tests::compare_from_string_success ... ok\ntest values::text::block::tests::compare_from_str_success ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_success ... ok\ntest values::text::block::tests::compare_to_str_success ... ok\ntest values::text::block::tests::compare_to_string_success ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_upsert_metadata_new_key_success ... ok\ntest values::text::block::tests::from_str_success ... ok\ntest values::text::block::tests::default_success ... ok\ntest values::text::block::tests::from_string_success ... ok\ntest values::specification::v1_0_0::assurance_report::tests::default_builder_success ... ok\ntest values::text::block::tests::is_empty_success ... ok\ntest values::text::block::tests::length_success ... ok\ntest values::text::block::tests::sanitize_from_str_success ... ok\ntest values::text::block::tests::sanitize_from_string_success ... ok\ntest values::text::block::tests::value_success ... ok\ntest values::text::line::tests::compare_different_lines_success ... ok\ntest values::text::line::tests::compare_equal_lines_success ... ok\ntest values::specification::v1_0_0::assurance_report::tests::use_functions_override_success ... ok\ntest values::text::line::tests::compare_from_str_success ... ok\ntest values::specification::v1_0_0::assurance_report::tests::builder_upsert_metadata_success ... ok\ntest values::text::line::tests::compare_from_string_success ... ok\ntest values::text::line::tests::compare_to_str_success ... ok\ntest values::text::line::tests::compare_to_string_success ... ok\ntest values::text::line::tests::default_success ... ok\ntest values::text::line::tests::from_str_success ... ok\ntest values::text::line::tests::from_string_success ... ok\ntest values::text::line::tests::is_empty_success ... ok\ntest values::text::line::tests::length_success ... ok\ntest values::text::line::tests::sanitize_from_str_success ... ok\ntest values::text::line::tests::sanitize_from_string_success ... ok\ntest values::text::line::tests::value_success ... ok\ntest values::text::nfc_text::normalization::tests::ascii_text_is_preserved_success ... ok\ntest values::text::nfc_text::normalization::tests::blocked_composition_preserves_the_required_order_success ... ok\ntest values::text::nfc_text::normalization::tests::canonical_ordering_and_composition_produce_nfc_success ... ok\ntest values::text::nfc_text::normalization::tests::canonical_singleton_is_normalized_success ... ok\ntest values::text::nfc_text::normalization::tests::compatibility_character_is_preserved_success ... ok\ntest values::text::nfc_text::normalization::tests::composed_hangul_syllables_are_stable_success ... ok\ntest values::text::nfc_text::normalization::tests::equal_combining_classes_keep_stable_order_success ... ok\ntest values::text::nfc_text::normalization::tests::final_hangul_jamo_boundaries_compose_success ... ok\ntest values::text::nfc_text::normalization::tests::first_hangul_leading_and_vowel_jamo_compose_success ... ok\ntest values::text::nfc_text::normalization::tests::first_hangul_lv_and_trailing_jamo_compose_success ... ok\ntest values::text::nfc_text::normalization::tests::full_composition_exclusion_is_not_recomposed_success ... ok\ntest values::text::nfc_text::normalization::tests::hangul_t_base_does_not_compose_success ... ok\ntest values::text::nfc_text::normalization::tests::leading_non_starter_is_preserved_success ... ok\ntest values::text::nfc_text::normalization::tests::recursive_canonical_decomposition_is_normalized_success ... ok\ntest values::text::nfc_text::normalization::conformance_tests::malformed_conformance_record_is_rejected_error ... ok\ntest values::text::nfc_text::normalization::tests::virama_query_uses_shared_table_success ... ok\ntest values::text::nfc_text::tests::canonical_equivalents_construct_one_value_success ... ok\ntest values::text::nfc_text::tests::canonical_only_normalization_preserves_compatibility_and_controls_success ... ok\ntest values::text::nfc_text::tests::canonically_equivalent_values_deduplicate_in_a_hash_set_success ... ok\ntest values::text::nfc_text::tests::construction_normalizes_a_joined_nfc_boundary_success ... ok\ntest values::text::nfc_text::tests::complete_string_normalization_is_idempotent_success ... ok\ntest values::text::nfc_text::tests::debug_output_is_exactly_redacted_success ... ok\ntest values::text::nfc_text::tests::maximum_scalar_and_empty_input_are_retained_success ... ok\ntest values::text::nfc_text::tests::is_nfc_uses_the_same_normalization_result_success ... ok\ntest values::text::nfc_text::tests::normalized_equality_and_hash_are_aligned_success ... ok\ntest values::uri::url::engine::form_urlencoded::tests::decoding_success ... ok\ntest values::uri::url::engine::form_urlencoded::tests::empty_input_success ... ok\ntest values::uri::url::engine::form_urlencoded::tests::ordered_pairs_success ... ok\ntest values::uri::url::engine::form_urlencoded::tests::repeated_delimiters_success ... ok\ntest values::uri::url::engine::host::tests::ipv4_validation_conditions_success ... ok\ntest values::uri::url::engine::host::tests::ipv6_serialization_success ... ok\ntest values::uri::url::engine::host::tests::ipv6_invalid_error ... ok\ntest values::uri::url::engine::host::tests::opaque_host_forbidden_error ... ok\ntest values::uri::url::engine::host::tests::ipv4_non_decimal_success ... ok\ntest values::uri::url::engine::host::tests::ipv6_parsing_success ... ok\ntest values::uri::url::engine::host::tests::opaque_host_nonfatal_validation_success ... ok\ntest values::uri::url::engine::host::tests::opaque_host_success ... ok\ntest values::uri::url::engine::idna::conformance_tests::unicode_17_ill_formed_utf16_vectors_are_recorded_success ... ok\ntest values::uri::url::engine::host::tests::strict_idna_validation_is_preserved_success ... ok\ntest values::uri::url::engine::host::tests::ipv4_number_dispatch_success ... ok\ntest values::uri::url::engine::host::tests::special_host_validation_conditions_success ... ok\ntest values::uri::url::engine::idna::punycode::tests::basic_only_delimiter_success ... ok\ntest values::uri::url::engine::idna::punycode::tests::invalid_digit_error ... ok\ntest values::uri::url::engine::host::tests::ipv4_part_forms_success ... ok\ntest values::uri::url::engine::idna::punycode::tests::mixed_basic_non_basic_delimiter_success ... ok\ntest values::uri::url::engine::idna::punycode::tests::overflow_error ... ok\ntest values::uri::url::engine::idna::punycode::tests::rfc_example_success ... ok\ntest values::uri::url::engine::idna::punycode::tests::round_trip_success ... ok\ntest values::uri::url::engine::idna::tests::bidi_mixed_number_types_error ... ok\ntest values::text::nfc_text::normalization::tests::combining_mark_ordering_is_stable_under_long_input_success ... ok\ntest values::uri::url::engine::idna::tests::a_label_to_unicode_success ... ok\ntest values::uri::url::engine::idna::tests::context_j_missing_virama_error ... ok\ntest values::uri::url::engine::idna::tests::forbidden_domain_code_point_error ... ok\ntest values::uri::url::engine::idna::tests::leading_mark_error ... ok\ntest values::uri::url::engine::idna::tests::raw_uts46_decoded_a_label_context_j_error ... ok\ntest values::uri::url::engine::idna::tests::mapped_dot_separator_success ... ok\ntest values::uri::url::engine::idna::tests::relaxed_ascii_underscore_compatibility_success ... ok\ntest values::uri::url::engine::idna::tests::context_j_virama_success ... ok\ntest values::uri::url::engine::idna::tests::relaxed_empty_label_success ... ok\ntest values::uri::url::engine::idna::tests::relaxed_uts46_empty_input_success ... ok\ntest values::uri::url::engine::idna::tests::relaxed_whatwg_empty_input_error ... ok\ntest values::uri::url::engine::idna::tests::relaxed_whatwg_ascii_percent_error ... ok\ntest values::uri::url::engine::idna::tests::relaxed_whatwg_ascii_a_label_success ... ok\ntest values::uri::url::engine::idna::tests::relaxed_whatwg_non_ascii_context_j_error ... ok\ntest values::uri::url::engine::idna::tests::shared_nfc_composition_success ... ok\ntest values::uri::url::engine::idna::tests::strict_decoded_a_label_leading_hyphen_error ... ok\ntest values::uri::url::engine::idna::tests::strict_empty_label_error ... ok\ntest values::uri::url::engine::idna::tests::strict_decoded_a_label_third_fourth_hyphen_error ... ok\ntest values::uri::url::engine::idna::tests::strict_dns_label_length_error ... ok\ntest values::uri::url::engine::idna::tests::strict_std3_underscore_error ... ok\ntest values::uri::url::engine::idna::tests::strict_uts46_empty_input_error ... ok\ntest values::uri::url::engine::idna::tests::strict_whatwg_empty_input_error ... ok\ntest values::uri::url::engine::idna::tests::strict_whatwg_decoded_a_label_context_j_error ... ok\ntest values::uri::url::engine::idna::tests::unicode_label_to_ascii_success ... ok\ntest values::uri::url::engine::idna::tests::to_ascii_idempotence_success ... ok\ntest values::uri::url::engine::parser::tests::absolute_special_url_success ... ok\ntest values::uri::url::engine::parser::tests::canonical_record_shapes_round_trip_success ... ok\ntest values::uri::url::engine::parser::tests::component_validation_conditions_success ... ok\ntest values::uri::url::engine::parser::tests::file_authority_and_path_slashes_success ... ok\ntest values::uri::url::engine::parser::tests::absolute_special_and_file_state_validation_sets_success ... ok\ntest values::uri::url::engine::parser::tests::file_state_authority_rejections_error ... ok\ntest values::uri::url::engine::parser::tests::file_state_validation_sets_success ... ok\ntest values::uri::url::engine::parser::tests::nonspecial_absolute_dot_segments_success ... ok\ntest values::uri::url::engine::parser::tests::opaque_base_relative_path_error ... ok\ntest values::uri::url::engine::parser::tests::focused_state_transitions_success ... ok\ntest values::uri::url::engine::parser::tests::file_only_windows_drive_normalization_success ... ok\ntest values::uri::url::engine::parser::tests::relative_resolution_success ... ok\ntest values::uri::url::engine::parser::tests::special_backslash_validation_success ... ok\ntest values::uri::url::engine::parser::tests::same_scheme_special_state_transitions_success ... ok\ntest values::uri::url::engine::parser::tests::special_authority_ignore_slashes_success ... ok\ntest values::uri::url::engine::parser::tests::url_code_point_validation_conditions_success ... ok\ntest values::uri::url::engine::parser::tests::valid_percent_triplets_success ... ok\ntest values::uri::url::engine::percent_encoding::conformance_tests::pinned_utf8_fixture_success ... ok\ntest values::uri::url::engine::percent_encoding::tests::decode_once_success ... ok\ntest values::uri::url::engine::percent_encoding::tests::encode_set_boundaries_success ... ok\ntest values::uri::url::engine::record::tests::absent_and_empty_host_are_distinct_success ... ok\ntest values::uri::url::engine::parser::tests::special_state_validation_sets_success ... ok\ntest values::uri::url::engine::record::tests::canonical_record_invariants_error ... ok\ntest values::uri::url::engine::host::tests::numeric_host_and_long_input_error ... ok\ntest values::uri::url::engine::record::tests::empty_password_normalizes_success ... ok\ntest values::uri::url::engine::record::tests::canonical_record_shapes_permanent_invariant_success ... ok\ntest values::uri::url::engine::record::tests::opaque_path_with_authority_error ... ok\ntest values::uri::url::engine::record::tests::serialize_parse_stable_record_states_error ... ok\ntest values::uri::url::engine::record::tests::noncanonical_record_components_error ... ok\ntest values::uri::url::engine::record::tests::special_record_rejects_opaque_host_error ... ok\ntest values::uri::url::engine::record::tests::unstable_opaque_paths_error ... ok\ntest values::uri::url::engine::record::tests::single_empty_and_special_backslash_segment_paths_error ... ok\ntest values::uri::url::engine::record::tests::canonical_record_component_examples_round_trip_success ... ok\ntest values::uri::url::engine::serializer::tests::empty_query_and_fragment_success ... ok\ntest values::uri::url::engine::record::tests::unstable_record_paths_error ... ok\ntest values::uri::url::engine::tests::idna_seam_is_available_inside_engine_success ... ok\ntest values::uri::url::tests::debug_and_errors_are_redacted_success ... ok\ntest values::uri::url::tests::absent_and_present_empty_components_success ... ok\ntest values::uri::url::tests::equality_and_hash_success ... ok\ntest values::uri::url::tests::mutator_permitted_empty_file_host_success ... ok\ntest values::uri::url::tests::mutator_chaining_and_last_setter_success ... ok\ntest values::uri::url::tests::try_new_and_accessors_success ... ok\ntest values::uri::url::tests::mutator_rejects_structural_component_injection_error ... ok\ntest values::uri::url::tests::try_resolve_is_immutable_success ... ok\ntest values::uri::url::engine::idna::conformance_tests::wpt_toascii_vectors_success ... ok\ntest values::uri::url::tests::mutator_host_boundary_success ... ok\ntest values::uri::url::engine::idna::conformance_tests::unicode_17_uts46_to_unicode_vectors_success ... ok\ntest values::uri::url::engine::parser::tests::structured_adversarial_inputs_success ... ok\ntest values::uri::url::engine::idna::conformance_tests::unicode_17_uts46_success_vectors_success ... ok\ntest values::text::nfc_text::normalization::conformance_tests::unicode_17_nfc_conformance_fixture_success ... ok\ntest values::uri::url::engine::idna::conformance_tests::unicode_17_uts46_error_vectors_error ... ok\ntest values::uri::url::engine::idna::conformance_tests::wpt_idna_v2_vectors_success ... ok\n\ntest result: ok. 535 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s\n\n\nrunning 4 tests\ntest public_error_derive_when_absent_returns_exact_error_and_preserves_source_error ... ok\ntest public_error_derive_when_origin_present_returns_exact_error_and_preserves_source_error ... ok\ntest public_error_attach_when_present_returns_exact_error_and_preserves_source_error ... ok\ntest public_error_provenance_transitions_preserve_each_source_success ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 1 test\ntest public_logger_compiler_and_silent_no_op_success ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.33s\n\n\nrunning 3 tests\ntest explicit_no_op_public_construction_success ... ok\ntest distinct_borrowed_message_dispatch_success ... ok\ntest concurrent_arc_dispatch_success ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 1 test\ntest public_new_identity_compiler_contract_success ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.83s\n\n\nrunning 9 tests\ntest public_response_dispatch_success_async ... ok\ntest value::async_static_new_identity_gateway::tests::configured_response_is_repeatable_success_async ... ok\ntest value::static_new_identity_gateway::tests::configured_response_is_repeatable_success ... ok\ntest public_response_dispatch_success ... ok\ntest public_response_bounds_success ... ok\ntest public_error_passthrough_error ... ok\ntest value::async_static_new_identity_gateway::tests::configured_failure_preserved_error_async ... ok\ntest value::static_new_identity_gateway::tests::configured_failure_preserved_error ... ok\ntest public_error_passthrough_error_async ... ok\n\ntest result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 8 tests\ntest invalid_part_one_oracle_sources_return_contextual_errors_error ... ok\ntest malformed_scalar_columns_return_contextual_errors_error ... ok\ntest malformed_fixture_structure_returns_contextual_errors_error ... ok\ntest official_unicode_17_fixture_census_success ... ok\ntest official_unicode_17_rows_construct_expected_public_values_success ... ok\ntest official_unicode_17_rows_report_expected_public_nfc_state_success ... ok\ntest every_valid_unicode_scalar_reports_expected_public_nfc_state_success ... ok\ntest every_valid_unicode_scalar_constructs_expected_public_value_success ... ok\n\ntest result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.48s\n\n\nrunning 7 tests\ntest dependency_free_url_cutover_success ... ok\ntest public_abi_source_audit_success ... ok\ntest rfc_3986_resolution_vectors_success ... ok\ntest frozen_oracle_projection_success ... ok\ntest pinned_wpt_setter_vectors_success ... ok\ntest pinned_urltestdata_vectors_success ... ok\ntest pinned_urltestdata_parse_serialize_idempotence_success ... ok\n\ntest result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s\n\n\nrunning 1 test\ntest public_contract_and_foreign_marker_compiler_boundaries ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.98s\n\n\nrunning 5 tests\ntest base_supports_non_send_input_with_synchronous_consumption_success ... ok\ntest finalized_response_is_a_valid_exact_input_success ... ok\ntest delivery_error_preserves_error_and_provenance ... ok\ntest same_input_supports_distinct_explicit_marker_bindings_success ... ok\ntest typed_marker_dispatches_real_and_no_op_handlers_success ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s\n     Running unittests src/lib.rs (target/debug/deps/kernel_oss-4d338c27fbd1ee1b)\n     Running tests/error_provenance_public_api.rs (target/debug/deps/error_provenance_public_api-51549a55ab537998)\n     Running tests/logging_compile.rs (target/debug/deps/logging_compile-48bc59aa21b62c9e)\n     Running tests/logging_consumer.rs (target/debug/deps/logging_consumer-6fda7388ea5777f0)\n     Running tests/new_identity_compile.rs (target/debug/deps/new_identity_compile-b1e57ed76136ca17)\n     Running tests/new_identity_consumer.rs (target/debug/deps/new_identity_consumer-8634d4fe873536b3)\n     Running tests/nfc_text_unicode_17_conformance.rs (target/debug/deps/nfc_text_unicode_17_conformance-cc33b495fe03a609)\n     Running tests/url_conformance.rs (target/debug/deps/url_conformance-71e2fe21723333e4)\n     Running tests/usecase_event_handler_compile.rs (target/debug/deps/usecase_event_handler_compile-68808080c617b23b)\n     Running tests/usecase_event_handler_consumer.rs (target/debug/deps/usecase_event_handler_consumer-e8268e091fe8d2e6)\n     Running tools/url-data/url_performance.rs (target/debug/deps/kernel_oss_url_performance-163c70c1ba5574d7)\n     Running unittests examples/async_gateway_usecase_composition.rs (target/debug/examples/async_gateway_usecase_composition-e84a96bc5619da5a)\n     Running unittests examples/error_provenance.rs (target/debug/examples/error_provenance-4571249355b703d3)\n     Running unittests examples/gateway_usecase_composition.rs (target/debug/examples/gateway_usecase_composition-53943ca4c14560cd)\n     Running unittests examples/unit_success_payload.rs (target/debug/examples/unit_success_payload-6589135ddb7adb9a)\n     Running unittests examples/value_object_and_entity.rs (target/debug/examples/value_object_and_entity-fc84139b634dd1f9)\n"
+    },
+    {
+      "name": "examples",
+      "command": [
+        "cargo",
+        "check",
+        "--examples",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.034,
+      "stdout": "",
+      "stderr": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s\n"
+    },
+    {
+      "name": "release",
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.054,
+      "stdout": "",
+      "stderr": "    Finished `release` profile [optimized] target(s) in 0.03s\n"
+    },
+    {
+      "name": "rustdoc",
+      "command": [
+        "cargo",
+        "doc",
+        "--no-deps",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.502,
+      "stdout": "",
+      "stderr": " Documenting kernel_oss v0.6.0 (/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.48s\n   Generated /Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/target/doc/kernel_oss/index.html\n"
+    },
+    {
+      "name": "discovery-after",
+      "command": [
+        "python3",
+        "tools/test-layout/verify_test_coverage_baseline.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.029,
+      "stdout": "PASS rust=574 affected_rust=164 doctests=63 python=18 affected_python=18\n",
+      "stderr": ""
+    },
+    {
+      "name": "fixtures-format",
+      "command": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--check",
+        "/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/tests/fixtures/new_identity/positive.rs",
+        "/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/tests/fixtures/new_identity/raw_ulid_result.rs",
+        "/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/tests/fixtures/new_identity/response_copy.rs",
+        "/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/tests/fixtures/new_identity/response_default.rs",
+        "/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/tests/fixtures/new_identity/response_hash.rs",
+        "/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/tests/fixtures/new_identity/response_literal.rs",
+        "/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/tests/fixtures/new_identity/response_mutation.rs"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.07,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "core",
+      "command": [
+        "cargo",
+        "test",
+        "--lib",
+        "gateway::new_identity::",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.123,
+      "stdout": "\nrunning 23 tests\ntest gateway::new_identity::response::tests::cloned_valid_builder_is_independent_success ... ok\ntest gateway::new_identity::response::tests::later_valid_candidate_replaces_nil_success ... ok\ntest gateway::new_identity::response::tests::later_valid_candidate_replaces_valid_success ... ok\ntest gateway::new_identity::response::tests::distinct_response_values_are_unequal_success ... ok\ntest gateway::new_identity::response::tests::copied_identity_cannot_mutate_response_success ... ok\ntest gateway::new_identity::response::tests::response_clone_preserves_equality_success ... ok\ntest gateway::new_identity::response::tests::nonzero_boundaries_preserved_success ... ok\ntest gateway::new_identity::response::tests::builder_debug_redacted_in_each_state_success ... ok\ntest gateway::new_identity::response::tests::response_debug_redacted_success ... ok\ntest gateway::new_identity::tests::execute_returns_new_identity_success ... ok\ntest gateway::new_identity::tests::trait_object_execute_returns_new_identity_success ... ok\ntest gateway::new_identity::tests::execute_returns_new_identity_success_async ... ok\ntest gateway::new_identity::response::tests::builder_entry_points_reject_missing_identity_error ... ok\ntest gateway::new_identity::response::tests::cloned_nil_builder_error ... ok\ntest gateway::new_identity::response::tests::later_nil_candidate_replaces_valid_error ... ok\ntest gateway::new_identity::response::tests::cloned_empty_builder_error ... ok\ntest gateway::new_identity::response::tests::nil_identity_error ... ok\ntest gateway::new_identity::tests::value::async_static_new_identity_gateway::tests::configured_response_is_repeatable_success_async ... ok\ntest gateway::new_identity::tests::value::static_new_identity_gateway::tests::configured_response_is_repeatable_success ... ok\ntest gateway::new_identity::tests::value::async_static_new_identity_gateway::tests::configured_failure_preserved_error_async ... ok\ntest gateway::new_identity::tests::value::static_new_identity_gateway::tests::configured_failure_preserved_error ... ok\ntest gateway::new_identity::tests::preserves_provenance_error ... ok\ntest gateway::new_identity::tests::preserves_provenance_error_async ... ok\n\ntest result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 512 filtered out; finished in 0.00s\n\n",
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s\n     Running unittests src/lib.rs (target/debug/deps/kernel_oss-4d338c27fbd1ee1b)\n"
+    },
+    {
+      "name": "consumer",
+      "command": [
+        "cargo",
+        "test",
+        "--test",
+        "new_identity_consumer",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.044,
+      "stdout": "\nrunning 9 tests\ntest public_response_bounds_success ... ok\ntest public_response_dispatch_success_async ... ok\ntest public_response_dispatch_success ... ok\ntest value::async_static_new_identity_gateway::tests::configured_response_is_repeatable_success_async ... ok\ntest value::static_new_identity_gateway::tests::configured_response_is_repeatable_success ... ok\ntest public_error_passthrough_error ... ok\ntest value::static_new_identity_gateway::tests::configured_failure_preserved_error ... ok\ntest public_error_passthrough_error_async ... ok\ntest value::async_static_new_identity_gateway::tests::configured_failure_preserved_error_async ... ok\n\ntest result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running tests/new_identity_consumer.rs (target/debug/deps/new_identity_consumer-8634d4fe873536b3)\n"
+    },
+    {
+      "name": "compiler-final",
+      "command": [
+        "cargo",
+        "test",
+        "--test",
+        "new_identity_compile",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.78,
+      "stdout": "\nrunning 1 test\ntest public_new_identity_compiler_contract_success ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.74s\n\n",
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running tests/new_identity_compile.rs (target/debug/deps/new_identity_compile-b1e57ed76136ca17)\n"
+    },
+    {
+      "name": "legacy",
+      "command": [
+        "cargo",
+        "test",
+        "--lib",
+        "gateway::identity::",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.036,
+      "stdout": "\nrunning 2 tests\ntest gateway::identity::tests::generate_success ... ok\ntest gateway::identity::tests::clone_box_success ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 533 filtered out; finished in 0.00s\n\n",
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running unittests src/lib.rs (target/debug/deps/kernel_oss-4d338c27fbd1ee1b)\n"
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--all-targets",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.17,
+      "stdout": "",
+      "stderr": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.10s\n"
+    },
+    {
+      "name": "doctests",
+      "command": [
+        "cargo",
+        "test",
+        "--doc",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.366,
+      "stdout": "\nrunning 44 tests\ntest src/error/mod.rs - error::Error::for_user (line 72) ... ok\ntest src/error/mod.rs - error::Error::provenance (line 167) ... ok\ntest src/error/mod.rs - error::Error::for_system (line 87) ... ok\ntest src/error/mod.rs - error::Error::message (line 128) ... ok\ntest src/error/mod.rs - error::Error::has_current_provenance (line 181) ... ok\ntest src/error/mod.rs - error::Error::kind (line 115) ... ok\ntest src/error/mod.rs - error::Error::audience (line 102) ... ok\ntest src/error/mod.rs - error::Error::is_user (line 141) ... ok\ntest src/error/mod.rs - error::Error::new (line 52) ... ok\ntest src/error/mod.rs - error::Error::is_system (line 154) ... ok\ntest src/error/provenance.rs - error::provenance::ErrorProvenance::origin (line 317) ... ok\ntest src/error/provenance.rs - error::provenance::ErrorProvenanceCode::as_str (line 109) ... ok\ntest src/error/mod.rs - error::Error::try_with_derived_provenance (line 286) ... ok\ntest src/error/mod.rs - error::Error::without_provenance (line 357) ... ok\ntest src/error/mod.rs - error::Error::try_with_attached_provenance (line 227) ... ok\ntest src/error/provenance.rs - error::provenance::ErrorProvenanceDescriptor::code (line 252) ... ok\ntest src/error/provenance.rs - error::provenance::ErrorProvenance::current (line 293) ... ok\ntest src/error/provenance.rs - error::provenance::ErrorProvenanceCode::try_new (line 90) ... ok\ntest src/error/provenance.rs - error::provenance::ErrorProvenanceDescriptor::new (line 181) ... ok\ntest src/error/provenance.rs - error::provenance::ErrorProvenanceDescriptor::namespace (line 210) ... ok\ntest src/error/provenance.rs - error::provenance::ErrorProvenanceNamespace::as_str (line 58) ... ok\ntest src/error/provenance.rs - error::provenance::ErrorProvenanceSchemaVersion::get (line 153) ... ok\ntest src/error/provenance.rs - error::provenance::ErrorProvenanceDescriptor::schema_version (line 231) ... ok\ntest src/error/provenance.rs - error::provenance::ErrorProvenanceNamespace::try_new (line 39) ... ok\ntest src/logging/seam.rs - logging::seam::Logger (line 47) ... ok\ntest src/ulid/mod.rs - ulid::ULID::array_to_str (line 140) ... ok\ntest src/error/provenance.rs - error::provenance::ErrorProvenanceSchemaVersion::try_new (line 136) ... ok\ntest src/gateway/new_identity/response/mod.rs - gateway::new_identity::response::NewIdentityResponse (line 27) ... ok\ntest src/ulid/mod.rs - ulid::ULID::from_bytes (line 205) ... ok\ntest src/ulid/mod.rs - ulid::ULID::from_string (line 86) ... ok\ntest src/ulid/mod.rs - ulid::ULID::nil (line 107) ... ok\ntest src/ulid/mod.rs - ulid::ULID::is_nil (line 176) ... ok\ntest src/ulid/mod.rs - ulid::ULID::from_parts (line 65) ... ok\ntest src/ulid/mod.rs - ulid::ULID::to_bytes (line 223) ... ok\ntest src/ulid/mod.rs - ulid::ULID::to_string (line 160) ... ok\ntest src/usecase_event_handler/mod.rs - usecase_event_handler (line 9) ... ok\ntest src/ulid/mod.rs - ulid::ULID::random (line 124) ... ok\ntest src/usecase_event_handler/no_op/mod.rs - usecase_event_handler::no_op::NoOpUsecaseEventHandler (line 15) ... ok\ntest src/usecase_event_handler/seam.rs - usecase_event_handler::seam::UsecaseEventHandler (line 14) ... ok\ntest src/values/text/nfc_text/mod.rs - values::text::nfc_text::NfcText::is_nfc (line 118) ... ok\ntest src/values/text/nfc_text/mod.rs - values::text::nfc_text::NfcText (line 24) ... ok\ntest src/values/text/nfc_text/mod.rs - values::text::nfc_text::NfcText::new (line 86) ... ok\ntest src/values/datetime/utc_timestamp/mod.rs - values::datetime::utc_timestamp::UTCTimestamp (line 21) ... ok\ntest src/values/uri/url/mod.rs - values::uri::url::URL (line 29) ... ok\n\ntest result: ok. 44 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s\n\n\nrunning 19 tests\ntest src/usecase_event_handler/seam.rs - usecase_event_handler::seam::UsecaseEventHandler (line 35) - compile fail ... ok\ntest src/values/text/nfc_text/mod.rs - values::text::nfc_text::NfcText (line 47) - compile fail ... ok\ntest src/values/uri/url/mod.rs - values::uri::url::URL (line 113) - compile fail ... ok\ntest src/values/uri/url/mod.rs - values::uri::url::URL (line 123) - compile fail ... ok\ntest src/usecase_event_handler/seam.rs - usecase_event_handler::seam::UsecaseEventHandler (line 28) - compile fail ... ok\ntest src/values/text/nfc_text/mod.rs - values::text::nfc_text::NfcText (line 37) - compile fail ... ok\ntest src/usecase_event_handler/seam.rs - usecase_event_handler::seam::UsecaseEventHandler (line 45) - compile fail ... ok\ntest src/values/uri/url/mod.rs - values::uri::url::URL (line 106) - compile fail ... ok\ntest src/usecase_event_handler/no_op/mod.rs - usecase_event_handler::no_op::NoOpUsecaseEventHandler (line 25) - compile fail ... ok\ntest src/values/text/nfc_text/mod.rs - values::text::nfc_text::NfcText (line 56) - compile fail ... ok\ntest src/values/uri/url/mod.rs - values::uri::url::URL (line 78) - compile fail ... ok\ntest src/values/uri/url/mod.rs - values::uri::url::URL (line 57) - compile fail ... ok\ntest src/values/uri/url/mod.rs - values::uri::url::URL (line 85) - compile fail ... ok\ntest src/values/uri/url/mod.rs - values::uri::url::URL (line 71) - compile fail ... ok\ntest src/values/uri/url/mod.rs - values::uri::url::URL (line 51) - compile fail ... ok\ntest src/values/uri/url/mod.rs - values::uri::url::URL (line 92) - compile fail ... ok\ntest src/values/uri/url/mod.rs - values::uri::url::URL (line 99) - compile fail ... ok\ntest src/values/uri/url/mod.rs - values::uri::url::URL (line 130) - compile fail ... ok\ntest src/values/uri/url/mod.rs - values::uri::url::URL (line 64) - compile fail ... ok\n\ntest result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s\n\nall doctests ran in 1.05s; merged doctests compilation took 0.45s\n",
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n   Doc-tests kernel_oss\n"
+    },
+    {
+      "name": "example-build-and-run",
+      "command": [
+        "cargo",
+        "run",
+        "--example",
+        "gateway_usecase_composition",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.203,
+      "stdout": "",
+      "stderr": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s\n     Running `target/debug/examples/gateway_usecase_composition`\n"
+    },
+    {
+      "name": "package",
+      "command": [
+        "cargo",
+        "package",
+        "--list",
+        "--allow-dirty",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.234,
+      "stdout": ".cargo_vcs_info.json\nCHANGELOG.md\nCargo.lock\nCargo.toml\nCargo.toml.orig\nLICENSE\nREADME.md\nTHIRD_PARTY_NOTICES.md\ndocs/._README.md\ndocs/._kernel-catalog.md\ndocs/._testing.md\ndocs/README.md\ndocs/gateway/new_identity/._README.md\ndocs/gateway/new_identity/._blueprint.md\ndocs/gateway/new_identity/._blueprint.toml\ndocs/gateway/new_identity/README.md\ndocs/gateway/new_identity/blueprint.md\ndocs/gateway/new_identity/blueprint.toml\ndocs/gateway/new_identity/diagrams/._sequence.puml\ndocs/gateway/new_identity/diagrams/._sequence.svg\ndocs/gateway/new_identity/diagrams/sequence.puml\ndocs/gateway/new_identity/diagrams/sequence.svg\ndocs/kernel-catalog.md\ndocs/logging/README.md\ndocs/logging/design.md\ndocs/logging/source-layout.md\ndocs/readme-standard.md\ndocs/testing.md\ndocs/values/text/README.md\ndocs/values/text/design.md\ndocs/values/uri/url/README.md\ndocs/values/uri/url/architecture.puml\ndocs/values/uri/url/design.md\nexamples/._gateway_usecase_composition.rs\nexamples/async_gateway_usecase_composition.rs\nexamples/error_provenance.rs\nexamples/gateway_usecase_composition.rs\nexamples/unit_success_payload.rs\nexamples/value_object_and_entity.rs\nsrc/algorithms/mod.rs\nsrc/algorithms/os_home_directory.rs\nsrc/algorithms/os_home_directory_tests.rs\nsrc/algorithms/signature_algorithm.rs\nsrc/algorithms/signature_algorithm_tests.rs\nsrc/core/mod.rs\nsrc/core/traits/mod.rs\nsrc/entity/mod.rs\nsrc/error/mod.rs\nsrc/error/provenance.rs\nsrc/error/tests.rs\nsrc/gateway/current_utc_timestamp/mod.rs\nsrc/gateway/current_utc_timestamp/tests.rs\nsrc/gateway/directory_list/mod.rs\nsrc/gateway/directory_list/tests.rs\nsrc/gateway/file_data/mod.rs\nsrc/gateway/file_data/tests.rs\nsrc/gateway/file_data_gateway/mod.rs\nsrc/gateway/file_data_gateway/tests.rs\nsrc/gateway/identity/mod.rs\nsrc/gateway/identity/tests.rs\nsrc/gateway/logger/mod.rs\nsrc/gateway/logger/tests.rs\nsrc/gateway/mod.rs\nsrc/gateway/new_identity/._mod.rs\nsrc/gateway/new_identity/._response\nsrc/gateway/new_identity/._seam.rs\nsrc/gateway/new_identity/._tests\nsrc/gateway/new_identity/._tests.rs\nsrc/gateway/new_identity/mod.rs\nsrc/gateway/new_identity/response/._mod.rs\nsrc/gateway/new_identity/response/._tests.rs\nsrc/gateway/new_identity/response/mod.rs\nsrc/gateway/new_identity/response/tests.rs\nsrc/gateway/new_identity/seam.rs\nsrc/gateway/new_identity/tests/._value\nsrc/gateway/new_identity/tests/value/._async_static_new_identity_gateway\nsrc/gateway/new_identity/tests/value/._mod.rs\nsrc/gateway/new_identity/tests/value/._static_new_identity_gateway\nsrc/gateway/new_identity/tests/value/async_static_new_identity_gateway/._mod.rs\nsrc/gateway/new_identity/tests/value/async_static_new_identity_gateway/._tests.rs\nsrc/gateway/new_identity/tests/value/async_static_new_identity_gateway/mod.rs\nsrc/gateway/new_identity/tests/value/async_static_new_identity_gateway/tests.rs\nsrc/gateway/new_identity/tests/value/mod.rs\nsrc/gateway/new_identity/tests/value/static_new_identity_gateway/._mod.rs\nsrc/gateway/new_identity/tests/value/static_new_identity_gateway/._tests.rs\nsrc/gateway/new_identity/tests/value/static_new_identity_gateway/mod.rs\nsrc/gateway/new_identity/tests/value/static_new_identity_gateway/tests.rs\nsrc/gateway/new_identity/tests.rs\nsrc/gateway/retrieve_directory_path/mod.rs\nsrc/gateway/retrieve_directory_path/tests.rs\nsrc/gateway/tests.rs\nsrc/gateway/utc_timestamp/mod.rs\nsrc/gateway/utc_timestamp/tests.rs\nsrc/gateway/write_log_entry/mod.rs\nsrc/gateway/write_log_entry/tests.rs\nsrc/lib.rs\nsrc/logging/mod.rs\nsrc/logging/no_op_logger/mod.rs\nsrc/logging/no_op_logger/tests.rs\nsrc/logging/seam.rs\nsrc/response/mod.rs\nsrc/ulid/base32.rs\nsrc/ulid/base32_tests.rs\nsrc/ulid/mod.rs\nsrc/ulid/ulid_tests.rs\nsrc/usecase/mod.rs\nsrc/usecase/tests.rs\nsrc/usecase_event_handler/mod.rs\nsrc/usecase_event_handler/no_op/mod.rs\nsrc/usecase_event_handler/no_op/tests.rs\nsrc/usecase_event_handler/seam.rs\nsrc/values/copy_value.rs\nsrc/values/datetime/mod.rs\nsrc/values/datetime/start_time/mod.rs\nsrc/values/datetime/start_time/tests.rs\nsrc/values/datetime/utc_timestamp/mod.rs\nsrc/values/datetime/utc_timestamp/tests.rs\nsrc/values/directory/directory_list/mod.rs\nsrc/values/directory/directory_list/tests.rs\nsrc/values/directory/mod.rs\nsrc/values/directory/name/mod.rs\nsrc/values/directory/name/tests.rs\nsrc/values/file_system/file_name/mod.rs\nsrc/values/file_system/file_name/tests.rs\nsrc/values/file_system/mod.rs\nsrc/values/mod.rs\nsrc/values/nrn/filepath_codec/mod.rs\nsrc/values/nrn/filepath_codec/tests.rs\nsrc/values/nrn/mod.rs\nsrc/values/nrn/tests.rs\nsrc/values/specification/api_version/mod.rs\nsrc/values/specification/api_version/tests.rs\nsrc/values/specification/assurance_procedure/action/mod.rs\nsrc/values/specification/assurance_procedure/action/tests.rs\nsrc/values/specification/assurance_procedure/activities/mod.rs\nsrc/values/specification/assurance_procedure/activities/tests.rs\nsrc/values/specification/assurance_procedure/activity/mod.rs\nsrc/values/specification/assurance_procedure/activity/tests.rs\nsrc/values/specification/assurance_procedure/artifact/mod.rs\nsrc/values/specification/assurance_procedure/artifact/tests.rs\nsrc/values/specification/assurance_procedure/artifacts/mod.rs\nsrc/values/specification/assurance_procedure/artifacts/tests.rs\nsrc/values/specification/assurance_procedure/mod.rs\nsrc/values/specification/assurance_procedure/procedure/mod.rs\nsrc/values/specification/assurance_procedure/procedure/tests.rs\nsrc/values/specification/assurance_report/action/mod.rs\nsrc/values/specification/assurance_report/action/tests.rs\nsrc/values/specification/assurance_report/activities/mod.rs\nsrc/values/specification/assurance_report/activities/tests.rs\nsrc/values/specification/assurance_report/activity/mod.rs\nsrc/values/specification/assurance_report/activity/tests.rs\nsrc/values/specification/assurance_report/additional_information/mod.rs\nsrc/values/specification/assurance_report/additional_information/tests.rs\nsrc/values/specification/assurance_report/mod.rs\nsrc/values/specification/assurance_report/signed_file/mod.rs\nsrc/values/specification/assurance_report/signed_file/tests.rs\nsrc/values/specification/assurance_report/summary/mod.rs\nsrc/values/specification/assurance_report/summary/tests.rs\nsrc/values/specification/description/mod.rs\nsrc/values/specification/description/tests.rs\nsrc/values/specification/file_path/mod.rs\nsrc/values/specification/file_path/tests.rs\nsrc/values/specification/kind/mod.rs\nsrc/values/specification/kind/tests.rs\nsrc/values/specification/metadata/mod.rs\nsrc/values/specification/metadata/tests.rs\nsrc/values/specification/mod.rs\nsrc/values/specification/name/mod.rs\nsrc/values/specification/name/tests.rs\nsrc/values/specification/outcome/mod.rs\nsrc/values/specification/outcome/tests.rs\nsrc/values/specification/procedure/mod.rs\nsrc/values/specification/procedure/tests.rs\nsrc/values/specification/repository_link/mod.rs\nsrc/values/specification/repository_link/tests.rs\nsrc/values/specification/short_description/mod.rs\nsrc/values/specification/short_description/tests.rs\nsrc/values/specification/subject/mod.rs\nsrc/values/specification/subject/tests.rs\nsrc/values/specification/subject_id/mod.rs\nsrc/values/specification/subject_id/tests.rs\nsrc/values/specification/traits/mod.rs\nsrc/values/specification/v1_0_0/assurance_procedure/mod.rs\nsrc/values/specification/v1_0_0/assurance_procedure/tests.rs\nsrc/values/specification/v1_0_0/assurance_report/mod.rs\nsrc/values/specification/v1_0_0/assurance_report/tests.rs\nsrc/values/specification/v1_0_0/mod.rs\nsrc/values/strings/mod.rs\nsrc/values/strings/tests.rs\nsrc/values/text/block/mod.rs\nsrc/values/text/block/tests.rs\nsrc/values/text/line/mod.rs\nsrc/values/text/line/tests.rs\nsrc/values/text/mod.rs\nsrc/values/text/nfc_text/mod.rs\nsrc/values/text/nfc_text/normalization/conformance_tests.rs\nsrc/values/text/nfc_text/normalization/mod.rs\nsrc/values/text/nfc_text/normalization/tables.rs\nsrc/values/text/nfc_text/normalization/tests.rs\nsrc/values/text/nfc_text/tests.rs\nsrc/values/uri/mod.rs\nsrc/values/uri/url/engine/form_urlencoded/mod.rs\nsrc/values/uri/url/engine/form_urlencoded/tests.rs\nsrc/values/uri/url/engine/host/mod.rs\nsrc/values/uri/url/engine/host/tests.rs\nsrc/values/uri/url/engine/idna/conformance_tests.rs\nsrc/values/uri/url/engine/idna/fixture_vectors.rs\nsrc/values/uri/url/engine/idna/mod.rs\nsrc/values/uri/url/engine/idna/punycode/mod.rs\nsrc/values/uri/url/engine/idna/punycode/tests.rs\nsrc/values/uri/url/engine/idna/tables.rs\nsrc/values/uri/url/engine/idna/tests.rs\nsrc/values/uri/url/engine/idna/wpt_idna_v2_vectors.rs\nsrc/values/uri/url/engine/idna/wpt_vectors.rs\nsrc/values/uri/url/engine/mod.rs\nsrc/values/uri/url/engine/parser/mod.rs\nsrc/values/uri/url/engine/parser/tests.rs\nsrc/values/uri/url/engine/percent_encoding/conformance_tests.rs\nsrc/values/uri/url/engine/percent_encoding/mod.rs\nsrc/values/uri/url/engine/percent_encoding/tests.rs\nsrc/values/uri/url/engine/record/mod.rs\nsrc/values/uri/url/engine/record/tests.rs\nsrc/values/uri/url/engine/serializer/mod.rs\nsrc/values/uri/url/engine/serializer/tests.rs\nsrc/values/uri/url/engine/tests.rs\nsrc/values/uri/url/mod.rs\nsrc/values/uri/url/tests.rs\ntests/._new_identity_compile.rs\ntests/._new_identity_consumer.rs\ntests/data/nfc/unicode/NormalizationTest-17.0.0.txt\ntests/data/nfc/unicode/README.md\ntests/data/url/CHECKSUMS.sha256\ntests/data/url/NOTICE.md\ntests/data/url/SOURCES.tsv\ntests/data/url/licenses/WPT-LICENSE.md\ntests/data/url/oracle/case-inventory.tsv\ntests/data/url/oracle/locked-url-2.5.7.json\ntests/data/url/unicode/IdnaTestV2.txt\ntests/data/url/wpt/IdnaTestV2.json\ntests/data/url/wpt/percent-encoding.json\ntests/data/url/wpt/setters_tests.json\ntests/data/url/wpt/toascii.json\ntests/data/url/wpt/urltestdata.json\ntests/error_provenance_public_api.rs\ntests/fixtures/._new_identity\ntests/fixtures/logging/extra_initialize.rs\ntests/fixtures/logging/missing_method.rs\ntests/fixtures/logging/non_send.rs\ntests/fixtures/logging/non_sync.rs\ntests/fixtures/logging/positive.rs\ntests/fixtures/logging/result_return.rs\ntests/fixtures/logging/value/extra_initialize/mod.rs\ntests/fixtures/logging/value/missing_method/mod.rs\ntests/fixtures/logging/value/non_send/mod.rs\ntests/fixtures/logging/value/non_sync/mod.rs\ntests/fixtures/logging/value/result_return/mod.rs\ntests/fixtures/new_identity/._positive.rs\ntests/fixtures/new_identity/._raw_ulid_result.rs\ntests/fixtures/new_identity/._response_copy.rs\ntests/fixtures/new_identity/._response_default.rs\ntests/fixtures/new_identity/._response_hash.rs\ntests/fixtures/new_identity/._response_literal.rs\ntests/fixtures/new_identity/._response_mutation.rs\ntests/fixtures/new_identity/positive.rs\ntests/fixtures/new_identity/raw_ulid_result.rs\ntests/fixtures/new_identity/response_copy.rs\ntests/fixtures/new_identity/response_default.rs\ntests/fixtures/new_identity/response_hash.rs\ntests/fixtures/new_identity/response_literal.rs\ntests/fixtures/new_identity/response_mutation.rs\ntests/fixtures/usecase_event_handler/domain.rs\ntests/fixtures/usecase_event_handler/foreign_binding.rs\ntests/fixtures/usecase_event_handler/missing_base.rs\ntests/fixtures/usecase_event_handler/missing_event.rs\ntests/fixtures/usecase_event_handler/non_send_constructor.rs\ntests/fixtures/usecase_event_handler/non_sync_default.rs\ntests/fixtures/usecase_event_handler/non_sync_handler.rs\ntests/fixtures/usecase_event_handler/positive.rs\ntests/fixtures/usecase_event_handler/wrong_input.rs\ntests/fixtures/usecase_event_handler/wrong_marker.rs\ntests/generated/p6_vectors.rs\ntests/generated/urltestdata_vectors.rs\ntests/logging_compile.rs\ntests/logging_consumer.rs\ntests/logging_support/mod.rs\ntests/logging_support/value/mod.rs\ntests/logging_support/value/recording_logger/mod.rs\ntests/new_identity_compile.rs\ntests/new_identity_consumer.rs\ntests/nfc_text_unicode_17_conformance.rs\ntests/test-coverage-baseline.tsv\ntests/url_conformance.rs\ntests/usecase_event_handler_compile.rs\ntests/usecase_event_handler_consumer.rs\nthird-party/licenses/Unicode-3.0.txt\nthird-party/licenses/ulid-rs-MIT.txt\nthird-party/licenses/unicode-normalization-MIT.txt\ntools/test-layout/verify_test_coverage_baseline.py\ntools/unicode-nfc/README.md\ntools/unicode-nfc/checksums.sha256\ntools/unicode-nfc/data/DerivedNormalizationProps-17.0.0.txt\ntools/unicode-nfc/data/README.md\ntools/unicode-nfc/data/UnicodeData-17.0.0.txt\ntools/unicode-nfc/generate_tables.py\ntools/unicode-nfc/test_generate_tables.py\ntools/url-data/README.md\ntools/url-data/build_oracle_inventory.py\ntools/url-data/data/CHECKSUMS.sha256\ntools/url-data/data/SOURCES.tsv\ntools/url-data/data/unicode/DerivedBidiClass.txt\ntools/url-data/data/unicode/DerivedGeneralCategory.txt\ntools/url-data/data/unicode/DerivedJoiningType.txt\ntools/url-data/data/unicode/IdnaMappingTable.txt\ntools/url-data/generate_idna_tables.py\ntools/url-data/generate_idna_vectors.py\ntools/url-data/generate_p6_url_qualification_vectors.py\ntools/url-data/generate_urltestdata_vectors.py\ntools/url-data/generate_wpt_idna_v2_vectors.py\ntools/url-data/generate_wpt_idna_vectors.py\ntools/url-data/test_generate_idna_tables.py\ntools/url-data/test_generate_p6_url_qualification_vectors.py\ntools/url-data/test_generate_urltestdata_vectors.py\ntools/url-data/url_benchmark_corpus.rs\ntools/url-data/url_performance.rs\ntools/url-data/validate_oracle_inventory.py\ntools/url-data/verify_custody.py\n",
+      "stderr": ""
+    },
+    {
+      "name": "rustc",
+      "command": [
+        "rustc",
+        "-Vv"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.036,
+      "stdout": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: aarch64-apple-darwin\nrelease: 1.98.1\nLLVM version: 22.1.8\n",
+      "stderr": ""
+    },
+    {
+      "name": "cargo-version",
+      "command": [
+        "cargo",
+        "-V"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.022,
+      "stdout": "cargo 1.98.1 (797e8a9bc 2026-08-05)\n",
+      "stderr": ""
+    },
+    {
+      "name": "dependencies",
+      "command": [
+        "cargo",
+        "tree",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.031,
+      "stdout": "kernel_oss v0.6.0 (/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss)\n[dev-dependencies]\n\u2514\u2500\u2500 test_framework_oss v0.2.4 (https://github.com/attestify/test-framework-oss.git?tag=0.2.4#3cdd6602)\n",
+      "stderr": ""
+    }
+  ],
+  "consumer_markdown_doctest": {
+    "command": [
+      "rustdoc",
+      "--test",
+      "docs/gateway/new_identity/README.md",
+      "--edition",
+      "2024",
+      "--extern",
+      "kernel_oss=/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/target/debug/libkernel_oss.rlib",
+      "-L",
+      "dependency=/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/target/debug/deps"
+    ],
+    "artifact": "/Volumes/Bills T7/1-source-code/attestify/1-attestify-product-workspace/kernel/kernel-oss/target/debug/libkernel_oss.rlib",
+    "exit_code": 0,
+    "stdout": "\nrunning 1 test\ntest docs/gateway/new_identity/README.md - New_Identity_Gateway::Construction_and_use (line 94) ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\nall doctests ran in 0.90s; merged doctests compilation took 0.66s\n",
+    "stderr": ""
+  },
+  "retained_dependency_identity": "test_framework_oss 0.2.4 Git SHA 3cdd6602b4ff3646fff9c9d01ede5c2f9907abd2",
+  "source_test_annotations": [
+    {
+      "layout": "NI-F04",
+      "path": "src/gateway/new_identity/tests.rs",
+      "function": "execute_returns_new_identity_success",
+      "line": 30,
+      "targets": "NI-T07, NI-T13",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F04",
+      "path": "src/gateway/new_identity/tests.rs",
+      "function": "trait_object_execute_returns_new_identity_success",
+      "line": 49,
+      "targets": "NI-T07, NI-T13",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F04",
+      "path": "src/gateway/new_identity/tests.rs",
+      "function": "execute_returns_new_identity_success_async",
+      "line": 69,
+      "targets": "NI-T08, NI-T13",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F04",
+      "path": "src/gateway/new_identity/tests.rs",
+      "function": "preserves_provenance_error",
+      "line": 90,
+      "targets": "NI-T09",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F04",
+      "path": "src/gateway/new_identity/tests.rs",
+      "function": "preserves_provenance_error_async",
+      "line": 133,
+      "targets": "NI-T09",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F05",
+      "path": "src/gateway/new_identity/response/tests.rs",
+      "function": "builder_entry_points_reject_missing_identity_error",
+      "line": 20,
+      "targets": "NI-T01",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F05",
+      "path": "src/gateway/new_identity/response/tests.rs",
+      "function": "nil_identity_error",
+      "line": 51,
+      "targets": "NI-T02",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F05",
+      "path": "src/gateway/new_identity/response/tests.rs",
+      "function": "nonzero_boundaries_preserved_success",
+      "line": 78,
+      "targets": "NI-T03",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F05",
+      "path": "src/gateway/new_identity/response/tests.rs",
+      "function": "later_valid_candidate_replaces_nil_success",
+      "line": 101,
+      "targets": "NI-T04",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F05",
+      "path": "src/gateway/new_identity/response/tests.rs",
+      "function": "later_nil_candidate_replaces_valid_error",
+      "line": 119,
+      "targets": "NI-T04",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F05",
+      "path": "src/gateway/new_identity/response/tests.rs",
+      "function": "later_valid_candidate_replaces_valid_success",
+      "line": 147,
+      "targets": "NI-T04",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F05",
+      "path": "src/gateway/new_identity/response/tests.rs",
+      "function": "cloned_empty_builder_error",
+      "line": 165,
+      "targets": "NI-T05",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F05",
+      "path": "src/gateway/new_identity/response/tests.rs",
+      "function": "cloned_nil_builder_error",
+      "line": 193,
+      "targets": "NI-T05",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F05",
+      "path": "src/gateway/new_identity/response/tests.rs",
+      "function": "cloned_valid_builder_is_independent_success",
+      "line": 221,
+      "targets": "NI-T05",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F05",
+      "path": "src/gateway/new_identity/response/tests.rs",
+      "function": "response_clone_preserves_equality_success",
+      "line": 239,
+      "targets": "NI-T06",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F05",
+      "path": "src/gateway/new_identity/response/tests.rs",
+      "function": "distinct_response_values_are_unequal_success",
+      "line": 259,
+      "targets": "NI-T06",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F05",
+      "path": "src/gateway/new_identity/response/tests.rs",
+      "function": "response_debug_redacted_success",
+      "line": 280,
+      "targets": "NI-T11",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F05",
+      "path": "src/gateway/new_identity/response/tests.rs",
+      "function": "builder_debug_redacted_in_each_state_success",
+      "line": 297,
+      "targets": "NI-T11",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F05",
+      "path": "src/gateway/new_identity/response/tests.rs",
+      "function": "copied_identity_cannot_mutate_response_success",
+      "line": 319,
+      "targets": "NI-T16",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F08",
+      "path": "tests/new_identity_consumer.rs",
+      "function": "public_response_dispatch_success",
+      "line": 34,
+      "targets": "NI-T07, NI-T13",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F08",
+      "path": "tests/new_identity_consumer.rs",
+      "function": "public_response_dispatch_success_async",
+      "line": 55,
+      "targets": "NI-T08, NI-T13",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F08",
+      "path": "tests/new_identity_consumer.rs",
+      "function": "public_error_passthrough_error",
+      "line": 79,
+      "targets": "NI-T09, NI-T13",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F08",
+      "path": "tests/new_identity_consumer.rs",
+      "function": "public_error_passthrough_error_async",
+      "line": 122,
+      "targets": "NI-T09, NI-T13",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F08",
+      "path": "tests/new_identity_consumer.rs",
+      "function": "public_response_bounds_success",
+      "line": 167,
+      "targets": "NI-T11, NI-T16",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F09",
+      "path": "tests/new_identity_compile.rs",
+      "function": "public_new_identity_compiler_contract_success",
+      "line": 71,
+      "targets": "NI-T10, NI-T11, NI-T15",
+      "size": "MD"
+    },
+    {
+      "layout": "NI-F32",
+      "path": "src/gateway/new_identity/tests/value/static_new_identity_gateway/tests.rs",
+      "function": "configured_response_is_repeatable_success",
+      "line": 20,
+      "targets": "NI-T07",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F32",
+      "path": "src/gateway/new_identity/tests/value/static_new_identity_gateway/tests.rs",
+      "function": "configured_failure_preserved_error",
+      "line": 41,
+      "targets": "NI-T09",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F34",
+      "path": "src/gateway/new_identity/tests/value/async_static_new_identity_gateway/tests.rs",
+      "function": "configured_response_is_repeatable_success_async",
+      "line": 21,
+      "targets": "NI-T08",
+      "size": "SM"
+    },
+    {
+      "layout": "NI-F34",
+      "path": "src/gateway/new_identity/tests/value/async_static_new_identity_gateway/tests.rs",
+      "function": "configured_failure_preserved_error_async",
+      "line": 44,
+      "targets": "NI-T09",
+      "size": "SM"
+    }
+  ],
+  "source_scope_comparison": {
+    "changed_paths": [
+      "CHANGELOG.md",
+      "Cargo.toml",
+      "README.md",
+      "docs/README.md",
+      "docs/gateway/new_identity/README.md",
+      "docs/kernel-catalog.md",
+      "docs/testing.md",
+      "examples/gateway_usecase_composition.rs",
+      "src/gateway/new_identity/mod.rs",
+      "src/gateway/new_identity/response/mod.rs",
+      "src/gateway/new_identity/response/tests.rs",
+      "src/gateway/new_identity/seam.rs",
+      "src/gateway/new_identity/tests.rs",
+      "src/gateway/new_identity/tests/value/async_static_new_identity_gateway/mod.rs",
+      "src/gateway/new_identity/tests/value/async_static_new_identity_gateway/tests.rs",
+      "src/gateway/new_identity/tests/value/mod.rs",
+      "src/gateway/new_identity/tests/value/static_new_identity_gateway/mod.rs",
+      "src/gateway/new_identity/tests/value/static_new_identity_gateway/tests.rs",
+      "tests/fixtures/new_identity/positive.rs",
+      "tests/fixtures/new_identity/raw_ulid_result.rs",
+      "tests/fixtures/new_identity/response_copy.rs",
+      "tests/fixtures/new_identity/response_default.rs",
+      "tests/fixtures/new_identity/response_hash.rs",
+      "tests/fixtures/new_identity/response_literal.rs",
+      "tests/fixtures/new_identity/response_mutation.rs",
+      "tests/new_identity_compile.rs",
+      "tests/new_identity_consumer.rs"
+    ],
+    "unexpected_changed_paths": [],
+    "retained_ids": [
+      "NI-F06",
+      "NI-F07",
+      "NI-F25",
+      "NI-F26",
+      "NI-F27",
+      "NI-F28",
+      "NI-F29"
+    ]
+  }
+}

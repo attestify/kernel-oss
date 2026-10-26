@@ -5,6 +5,23 @@ Version headings identify crate releases; unreleased work is explicitly marked.
 This consolidates the existing release documents, not a complete history of all
 earlier releases.
 
+## Unreleased
+
+### Changed
+
+- Breaking: `gateway::new_identity::{NewIdentityGW, AsyncNewIdentityGW}` now
+  use the finalized owned `NewIdentityResponse` in working source. It contains
+  one non-nil existing Kernel ULID. Implementations finalize it through
+  `NewIdentityResponse::builder()` or `NewIdentityResponseBuilder::new()`;
+  callers read `identity()`. Missing and nil candidates return bounded
+  System/ProcessingFailure Errors. Existing raw-ULID implementations and callers
+  require migration; no automatic adapter is supplied.
+- The deprecated `gateway::identity::IdentityGateway`, shared Gateway roles,
+  `ResponseFuture`, general ULID and Error/provenance behavior are unchanged.
+- See the [New Identity contract](docs/gateway/new_identity/README.md). Released
+  0.6.0 remains immutable and does not contain this API. No new release version
+  or tag is selected by this entry.
+
 ## 0.6.0 — 2026-10-21
 
 Release tag: `0.6.0`. Tags use plain version numbers, without a prefix.

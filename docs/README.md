@@ -13,6 +13,7 @@ provides the detailed API reference; generate it with
 | Logging | [Operational logging](logging/README.md) | Construct and share a Logger, choose a no-op, implement the interface safely and migrate legacy callers. |
 | Text | [NFC text](values/text/README.md) | Construct canonical text and understand normalization behavior. |
 | URLs | [URL value](values/uri/url/README.md) | Parse, resolve and update URLs; handle errors and sensitive values. |
+| Identity | [New Identity Gateway — implemented in unreleased source; unavailable in 0.6.0](gateway/new_identity/README.md) | Owned Response construction, invariants and migration; released 0.6.0 still returns bare ULID. |
 | Shared types and seams | [Kernel catalog](kernel-catalog.md) | Find Errors, Values, Usecases, Gateways and typed Event Handlers. |
 | Upgrading | [Changelog](../CHANGELOG.md) | Release changes, compatibility and migration guidance. |
 

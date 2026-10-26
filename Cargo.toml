@@ -16,6 +16,8 @@ include = [
     "/CHANGELOG.md",
     "/docs/**/*.md",
     "/docs/**/*.puml",
+    "/docs/**/*.toml",
+    "/docs/**/*.svg",
     "/src/**",
     "/examples/**",
     "/THIRD_PARTY_NOTICES.md",

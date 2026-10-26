@@ -2,8 +2,9 @@
 //!
 //! This example shows how a caller builds a request before crossing the use
 //! case boundary, how a use case calls a gateway through a domain-specific
-//! marker seam, and how a single bounded entity can be returned directly as the
-//! successful response.
+//! marker seam, and how the Gateway finalizes its owned identity Response.
+//! The existing teaching Usecase retains its local registered-user Entity result;
+//! this example makes no claim of complete production Usecase conformance.
 //!
 //! Run this example with:
 //!
@@ -14,7 +15,7 @@
 use kernel_oss::entity::Entity;
 use kernel_oss::error::{Error, Kind};
 use kernel_oss::gateway::VoidGateway;
-use kernel_oss::gateway::new_identity::NewIdentityGW;
+use kernel_oss::gateway::new_identity::{NewIdentityGW, NewIdentityResponse};
 use kernel_oss::ulid::ULID;
 use kernel_oss::usecase::UseCase;
 use kernel_oss::values::Value;
@@ -328,8 +329,9 @@ impl UseCase for RegisterUser {
     /// - the new identity gateway fails to return an identity
     fn execute(&self, request: Self::Request) -> Result<Self::Response, Error> {
         let email_address = request.email_address().clone();
-        let identity =
+        let response =
             VoidGateway::execute(self.new_identity_gateway.as_ref() as &dyn NewIdentityGW)?;
+        let identity = *response.identity();
 
         Ok(RegisteredUser::new(identity, email_address))
     }
@@ -340,7 +342,8 @@ impl RegisterUserUC for RegisterUser {}
 /// Provides a deterministic new-identity gateway for the example.
 ///
 /// This gateway implements [`NewIdentityGW`] by returning a configured
-/// [`ULID`], which keeps the example deterministic. Construct it through
+/// finalized Response around its configured [`ULID`], keeping the example
+/// deterministic. Construct it through
 /// [`StaticNewIdentityGateway::builder`] so required configuration is verified.
 struct StaticNewIdentityGateway {
     identity: ULID,
@@ -408,20 +411,30 @@ impl StaticNewIdentityGatewayBuilder {
     }
 }
 
+/// Blueprint: kernel-new-identity-gw@0.1.0
+/// Blueprint type: gateway
+/// Role: implementation
+/// Verification targets: NI-T07, NI-T15
+/// Layout: NI-F17
+///
+/// Deterministic teaching substitution; this is not a production identity Driver.
 impl VoidGateway for StaticNewIdentityGateway {
-    type Response = ULID;
+    type Response = NewIdentityResponse;
 
     /// Executes the new-identity gateway without a request object.
     ///
     /// # Returns
     ///
-    /// Returns the configured [`ULID`] directly as the bounded response.
+    /// Returns the finalized owned Response containing the configured [`ULID`].
     ///
     /// # Errors
     ///
-    /// This deterministic example implementation does not return an error.
+    /// Returns the Response's System/ProcessingFailure Error if the configured
+    /// identity is nil; no generation or external operation is attempted.
     fn execute(&self) -> Result<Self::Response, Error> {
-        Ok(self.identity)
+        NewIdentityResponse::builder()
+            .identity(self.identity)
+            .try_build()
     }
 }
 

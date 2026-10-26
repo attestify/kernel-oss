@@ -152,6 +152,12 @@ These operational logging APIs are introduced in 0.6.0. See the
 and migration, and the [Kernel catalog](docs/kernel-catalog.md) for compatibility
 paths.
 
+
+The New Identity Gateway's owned Response evolution is implemented in
+unreleased source; the installation tag 0.6.0 above still returns bare ULID.
+See the [New Identity contract](docs/gateway/new_identity/README.md) for exact
+construction, boundaries and the breaking migration.
+
 Typed delivery uses `usecase_event_handler::UsecaseEventHandler` and
 `usecase_event_handler::NoOpUsecaseEventHandler`. Domain markers fix the
 finalized input and own permitted no-op bindings. Application selects and
@@ -189,6 +195,8 @@ attach, derive, and clear reconstruction transitions.
   documentation convention
 - [Kernel catalog](docs/kernel-catalog.md): reusable types, seams, and
   compatibility paths
+- [New Identity Gateway](docs/gateway/new_identity/README.md): owned Response and
+  builder, unreleased-source availability and migration
 - [Operational logging](docs/logging/README.md): synchronous Logger, explicit no-op,
   concrete implementation obligations and legacy migration
 - [URL value and architecture](docs/values/uri/url/README.md): public contract, resolution,
