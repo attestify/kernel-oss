@@ -9,16 +9,18 @@ network, database, filesystem, or runtime orchestration.
 
 ## Add the crate
 
-Kernel OSS releases are immutable signed Git tags. Use **0.6.0**:
+Kernel OSS releases are immutable signed Git tags. Use **0.7.0**:
 
 ```toml
 [dependencies]
-kernel_oss = { git = "https://github.com/attestify/kernel-oss.git", tag = "0.6.0" }
+kernel_oss = { git = "https://github.com/attestify/kernel-oss.git", tag = "0.7.0" }
 ```
 
-Version 0.6.0 adds the synchronous operational Logger and explicit no-op. It
-retains the typed Usecase Event Handler API from 0.5.0 and bounded Error
-provenance from 0.4.0. See the [0.6.0 changelog](CHANGELOG.md#060--2026-10-21) for
+Version 0.7.0 changes the New Identity Gateway markers to return a finalized
+`NewIdentityResponse` containing a non-nil ULID. Implementations and callers
+must migrate from the bare-ULID result. It retains operational logging from
+0.6.0, typed Usecase Event Handlers from 0.5.0 and bounded Error provenance
+from 0.4.0. See the [0.7.0 changelog](CHANGELOG.md#070--2026-10-26) for
 compatibility and migration.
 
 ## Main capabilities
@@ -152,9 +154,8 @@ These operational logging APIs are introduced in 0.6.0. See the
 and migration, and the [Kernel catalog](docs/kernel-catalog.md) for compatibility
 paths.
 
-
-The New Identity Gateway's owned Response evolution is implemented in
-unreleased source; the installation tag 0.6.0 above still returns bare ULID.
+The New Identity Gateway markers return an owned `NewIdentityResponse` starting
+in 0.7.0; the earlier 0.6.0 markers return bare ULID.
 See the [New Identity contract](docs/gateway/new_identity/README.md) for exact
 construction, boundaries and the breaking migration.
 
@@ -196,7 +197,7 @@ attach, derive, and clear reconstruction transitions.
 - [Kernel catalog](docs/kernel-catalog.md): reusable types, seams, and
   compatibility paths
 - [New Identity Gateway](docs/gateway/new_identity/README.md): owned Response and
-  builder, unreleased-source availability and migration
+  builder, construction and migration from the pre-0.7.0 API
 - [Operational logging](docs/logging/README.md): synchronous Logger, explicit no-op,
   concrete implementation obligations and legacy migration
 - [URL value and architecture](docs/values/uri/url/README.md): public contract, resolution,

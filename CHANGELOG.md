@@ -5,22 +5,50 @@ Version headings identify crate releases; unreleased work is explicitly marked.
 This consolidates the existing release documents, not a complete history of all
 earlier releases.
 
-## Unreleased
+## 0.7.0 — 2026-10-26
+
+Release tag: `0.7.0`. Tags use plain version numbers, without a prefix.
+This is the Kernel OSS crate version and Git tag. New Identity consumer contract
+and blueprint revision 0.1.0 identify documents, not the crate release.
+
+### Added
+
+- `kernel_oss::gateway::new_identity::NewIdentityResponse` and
+  `NewIdentityResponseBuilder`: privately owned non-nil Kernel ULID, immutable
+  `identity()` access, exact redacted Debug and builder-only finalization.
+  Builders start empty, collect an existing ULID by value and use the last
+  supplied candidate. Finalization rejects missing and nil candidates with the
+  documented System/ProcessingFailure Errors and initially absent provenance.
+- [Consumer contract](docs/gateway/new_identity/README.md),
+  [Gateway blueprint](docs/gateway/new_identity/blueprint.md), sequence diagram,
+  checked examples, public consumer tests and compiler rejection fixtures for
+  the real library API.
 
 ### Changed
 
 - Breaking: `gateway::new_identity::{NewIdentityGW, AsyncNewIdentityGW}` now
-  use the finalized owned `NewIdentityResponse` in working source. It contains
-  one non-nil existing Kernel ULID. Implementations finalize it through
-  `NewIdentityResponse::builder()` or `NewIdentityResponseBuilder::new()`;
-  callers read `identity()`. Missing and nil candidates return bounded
-  System/ProcessingFailure Errors. Existing raw-ULID implementations and callers
-  require migration; no automatic adapter is supplied.
+  return `NewIdentityResponse` through the existing no-input Gateway roles,
+  replacing the bare-ULID result from 0.6.0. Both execution models share the
+  same Response contract.
 - The deprecated `gateway::identity::IdentityGateway`, shared Gateway roles,
   `ResponseFuture`, general ULID and Error/provenance behavior are unchanged.
-- See the [New Identity contract](docs/gateway/new_identity/README.md). Released
-  0.6.0 remains immutable and does not contain this API. No new release version
-  or tag is selected by this entry.
+- No runtime or development dependency is added or updated. The wrapper performs
+  no generation, clock observation, entropy acquisition, I/O or sequence storage.
+
+### Consumer migration
+
+Pin tag `0.7.0` and rebuild. New Identity implementations must set their
+associated Response to `NewIdentityResponse` and finalize the candidate through
+`NewIdentityResponse::builder()` or `NewIdentityResponseBuilder::new()` before
+returning success. Callers read `identity()`; nil-success fixtures must become
+rejection cases. No automatic adapter is supplied. See the
+[migration guide](docs/gateway/new_identity/README.md#compatibility-and-migration)
+for exact paths and external Driver ordering boundaries.
+
+Earlier tags, including 0.6.0, remain immutable. This OSS release does not
+establish proprietary re-export compatibility, Application integration or
+production Driver qualification; each consumer must verify its actual dependency
+graph and behavior.
 
 ## 0.6.0 — 2026-10-21
 

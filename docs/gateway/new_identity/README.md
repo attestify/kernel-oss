@@ -6,11 +6,9 @@ Contract identity: **Kernel OSS New Identity Gateway consumer contract, revision
 0.1.0**. This revision identifies the consumer document, not a crate version or
 Git release tag.
 
-Design status: **approved**. The owned Response and builder described here are
-implemented in the current unreleased source. Released Kernel OSS 0.6.0 still
-returns bare `ULID` from both identity Gateway markers. No release containing
-this design is identified here. Contract revision 0.1.0 is not a crate version
-or Git tag.
+The owned Response and builder are available in **Kernel OSS 0.7.0**, Git tag
+`0.7.0`. The earlier 0.6.0 markers return bare `ULID`. Consumer contract revision
+0.1.0 identifies this document; it is not the Kernel crate version or release tag.
 
 ## Purpose and boundary
 
@@ -38,9 +36,9 @@ kernel_oss::gateway::new_identity::{
 }
 ```
 
-The two Response names are unavailable in released Kernel OSS 0.6.0. The
-following is interface notation for the implemented unreleased design; method
-bodies are intentionally omitted.
+The two Response names were introduced in Kernel OSS 0.7.0 and are unavailable
+in 0.6.0. The following is interface notation; method bodies are intentionally
+omitted.
 
 ```text
 pub trait NewIdentityGW:
@@ -89,7 +87,7 @@ a privately owned Response field. Construction performs no parsing,
 normalization, clock observation, entropy acquisition, identity generation or
 persistence.
 
-Usage against the implemented unreleased source:
+Usage with Kernel OSS 0.7.0:
 
 ```rust
 use kernel_oss::gateway::new_identity::NewIdentityResponse;
@@ -211,11 +209,10 @@ shared Gateway roles and ResponseFuture remain unchanged. This contract supplies
 no transport schema, protocol change, sequence implementation or external
 consumer migration.
 
-Keep existing release tags immutable. A breaking pre-1.0 minor release requires
-separate selection and authorization; 0.7.0 is only an unselected candidate.
-Neither this document revision nor design approval is a released dependency.
-Consumers must use actual immutable releases and verify their resolved crate
-identities. Facades must re-export the exact OSS Response and builder rather
+This breaking change is introduced in Kernel OSS 0.7.0. Pin immutable tag
+`0.7.0`, rebuild and verify consumers against their actual resolved crate
+identities. Earlier tags retain their original API. Facades must re-export the
+exact OSS Response and builder rather
 than duplicate them, and verify identity of ULID, Error, shared Gateway roles and
 ResponseFuture. Framework invocation and registration compatibility require
 separate compiled evidence against the actual dependency graph.

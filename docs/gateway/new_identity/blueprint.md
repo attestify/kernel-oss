@@ -8,8 +8,8 @@ Evolve the independently governed Attestify Kernel OSS New Identity capability
 so one no-input invocation returns a parent-owned finalized Response containing
 one non-nil existing Kernel ULID, or the existing Kernel Error. Both synchronous
 and asynchronous forms express the same capability. This blueprint's revision
-0.1.0 is independent of the crate version; the new Response API is unavailable
-in released Kernel OSS 0.6.0.
+0.1.0 identifies this document independently of the crate version. The owned
+Response API is introduced in Kernel OSS 0.7.0; the 0.6.0 markers return bare ULID.
 
 ## Scope
 
@@ -140,8 +140,8 @@ fixtures become rejection cases. Retain the existing deprecated raw-ULID identit
 surface. No duplicate modern seam or automatic adapter conceals the break.
 Existing shared roles, Error/provenance, future and general ULID remain intact.
 Facades must reuse exact types and consumers must verify actual resolved graph
-compatibility. Release/version selection and immutable publication remain separate;
-no future release is claimed by this blueprint.
+compatibility. Kernel OSS 0.7.0 introduces this API; earlier tags retain their
+original source contracts. See the [consumer migration guide](README.md#compatibility-and-migration).
 
 ## Diagrams
 
@@ -215,6 +215,6 @@ behavior or primitive normalization beyond that exact contract.
 
 ## Unspecified contract content
 
-None within the bounded wrapper/seam contract. Future release coordinates and
-external Driver/framework/facade implementations are outside this design's
-availability claims and remain separately governed.
+None within the bounded wrapper/seam contract. External Driver/framework/facade
+implementations are outside this design's availability claims and remain
+separately governed.
