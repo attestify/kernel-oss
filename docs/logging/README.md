@@ -34,8 +34,8 @@ Kernel does not register or resolve a default dependency. Application owns its
 separate omission-selects-no-op policy and instance registration. Concrete
 loggers belong on decorators or separate composition components, not as retained
 dependencies in core Usecases/Gateways. Decorators preserve the original bounded
-Response/unit/Error and provenance. Logs never replace business output or
-required event delivery.
+Response/unit/Error and its complete optional Classification. Logs never replace
+business output or required event delivery.
 
 ## Public contract
 
@@ -165,8 +165,8 @@ message selection; there is no automatic conversion.
 `WriteLogEntryGW`, `AsyncWriteLogEntryGW`, their Request builder, validation,
 adapters, Result and async behavior remain supported compatibility surfaces.
 They are not the new operational Logger. No additional executable API is removed
-or deprecated. Error/provenance and all existing Usecase/Gateway/Handler contracts
-remain unchanged. These are Rust source contracts, not stable layout/FFI/ABI
+or deprecated. Logger preserves the complete business Error of the selected Kernel
+version. All existing Usecase/Gateway/Handler contracts remain unchanged. These are Rust source contracts, not stable layout/FFI/ABI
 promises. Rebuild consumers against an actual immutable release; do not assume
 similar names from different crate identities are interchangeable.
 
@@ -178,3 +178,8 @@ similar names from different crate identities are interchangeable.
 
 The diagnostic policy above is self-contained. Concrete implementations own its
 execution and verification; the no-op has no sink failure or diagnostic behavior.
+
+The separate unreleased 0.8.0 [Error Classification migration](../error/README.md)
+changes the Error API; it does not change this Logger seam or permit a decorator
+to replace or mutate a wrapped business Result. Logger 0.6.0 compatibility claims
+retain their original release scope.

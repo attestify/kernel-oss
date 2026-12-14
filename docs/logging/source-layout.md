@@ -81,5 +81,5 @@ source responsibilities, not delivery tasks or approval status.
   harness assertion failure. They do not replace root locked-dependency checks.
 
 No production backend, worker, queue, initialization hook, diagnostic API type or
-additional dependency belongs in this module. Error/provenance, Handler and
+additional dependency belongs in this module. Error (including its optional Classification), Handler and
 unrelated Usecase/Gateway behavior remain outside its implementation boundary.

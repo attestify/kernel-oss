@@ -23,9 +23,19 @@ must migrate from the bare-ULID result. It retains operational logging from
 from 0.4.0. See the [0.7.0 changelog](CHANGELOG.md#070--2026-10-26) for
 compatibility and migration.
 
+The current source checkout is the **unreleased 0.8.0 candidate**. It replaces
+0.7.0 Error provenance with optional Classification and adds ErrorDefinition and
+ErrorBuilder. The Error examples and catalog below describe that candidate;
+installing tag `0.7.0` does not provide those APIs. Keep that released tag pinned
+until an actual replacement release is published and verified. See the
+[Error contract and migration](docs/error/README.md#availability-and-effectivity),
+for the current typed Origin/fifteen-Kind API and breaking migration. This
+implemented candidate is not supplied by a released tag.
+
 ## Main capabilities
 
-- `error::Error` with bounded audience, kind, and optional immutable provenance
+- `error::Error` with bounded audience/kind and optional immutable Classification;
+  direct constructors plus optional `ErrorBuilder` in the unreleased 0.8.0 candidate
 - reusable value objects and the `values::Value` role
 - `entity::Entity` and `response::ResponseFuture`
 - synchronous and asynchronous use-case roles
@@ -73,61 +83,34 @@ let text = NfcText::new("e\u{301}");
 assert_eq!(text.value(), "é");
 ```
 
-Construct an Error directly with its three small, infallible, fixed inputs;
-there is intentionally no `ErrorBuilder`. Initial construction accepts no
-provenance. A semantic owner first creates an immutable fallible definition set
-and can then attach, derive, inspect, and clear provenance through immutable
-Error reconstruction while retaining the normal `Result<Response, Error>`
-failure channel:
+For the unreleased 0.8.0 candidate, construct an unclassified Error directly or
+collect a classified occurrence with the optional builder. A prepared
+Classification or semantic-owner dictionary is optional; this example uses the
+typed scope/Origin/code fallback. It is not a tag 0.7.0 recipe:
 
 ```rust
-use kernel_oss::error::{
-    Error, ErrorProvenanceCode, ErrorProvenanceDescriptor, ErrorProvenanceNamespace,
-    ErrorProvenanceSchemaVersion, Kind,
-};
-
-struct LocalProvenanceDefinitions {
-    gateway_failure: ErrorProvenanceDescriptor,
-    application_failure: ErrorProvenanceDescriptor,
-}
-
-impl LocalProvenanceDefinitions {
-    fn try_new() -> Result<Self, Error> {
-        let namespace = ErrorProvenanceNamespace::try_new("example.owner")?;
-        let schema_version = ErrorProvenanceSchemaVersion::try_new(1)?;
-        Ok(Self {
-            gateway_failure: ErrorProvenanceDescriptor::new(
-                namespace.clone(), schema_version,
-                ErrorProvenanceCode::try_new("gateway_failure")?,
-            ),
-            application_failure: ErrorProvenanceDescriptor::new(
-                namespace, schema_version,
-                ErrorProvenanceCode::try_new("application_failure")?,
-            ),
-        })
-    }
-
-    fn gateway_failure(&self) -> &ErrorProvenanceDescriptor { &self.gateway_failure }
-    fn application_failure(&self) -> &ErrorProvenanceDescriptor { &self.application_failure }
-}
+use kernel_oss::error::{Error, Kind, Origin};
 
 fn main() -> Result<(), Error> {
-    let definitions = LocalProvenanceDefinitions::try_new()?;
-    let error = Error::for_system(Kind::GatewayError, "Dependency is unavailable.");
-    assert!(error.provenance().is_none());
-    let attached = error.try_with_attached_provenance(definitions.gateway_failure().clone())?;
-    let derived = attached
-        .try_with_derived_provenance(definitions.application_failure().clone())?;
-    let provenance = match derived.provenance() {
-        Some(value) => value,
-        None => return Err(Error::for_system(Kind::ProcessingFailure, "Provenance is absent.")),
-    };
-    assert_eq!(provenance.current(), definitions.application_failure());
-    assert_eq!(provenance.origin(), Some(definitions.gateway_failure()));
-    assert!(derived.without_provenance().provenance().is_none());
+    let plain = Error::for_system(Kind::Unavailable, "User lookup is unavailable.");
+    assert!(plain.classification().is_none());
+    let classified = Error::builder()
+        .system()
+        .kind(Kind::Unavailable)
+        .message("User lookup is unavailable.")
+        .scope("user-application")
+        .origin(Origin::Gateway("find-user-gw"))
+        .code("lookup_failed")
+        .try_build()?;
+    assert!(classified.classification().is_some());
+    assert_eq!(classified.without_classification(), plain);
     Ok(())
 }
 ```
+
+See the [Error contract](docs/error/README.md) for runtime/static definitions,
+exact validation and failure precedence, optional dictionaries, reconstruction
+and the breaking migration from 0.7.0.
 
 ## Shared seams
 
@@ -178,17 +161,19 @@ and intentionally has no `Display`. `RepositoryLink` also redacts `Display` and
 engine, generated table, or mutable internal state. Public Rust APIs are source
 contracts; the crate makes no stable memory-layout, FFI, or binary-ABI promise.
 
-Error provenance is bounded semantic classification, not a metadata channel.
-It contains at most one current and one origin descriptor; it cannot carry
-transport values, native diagnostics, source chains, arbitrary metadata,
-callbacks, or product-specific constants. `Error` retains complete equality but
-intentionally does not implement `Hash`.
+Error Classification is bounded semantic identity, not a metadata channel. The
+candidate carries at most one namespace/code pair, with no version/current/origin
+history, native diagnostics, source chain, arbitrary metadata or callback. Its
+namespace uses typed Origin input and the exact suffix-free error ARN grammar; its code is bounded ASCII.
+It is never derived from product payload or native diagnostic text. `Error`
+retains complete equality and intentionally has no `Hash`.
 
-`Error::new`, `Error::for_user`, and `Error::for_system` are the deliberate
-direct-construction exception for this small, infallible Kernel value. There is
-no `ErrorBuilder`, builder setter, generic field setter, or initial-construction
-provenance input. Provenance starts absent and changes only through immutable
-attach, derive, and clear reconstruction transitions.
+`Error::new`, `Error::for_user` and `Error::for_system` remain infallible direct
+constructors and start unclassified. The optional builder requires audience,
+kind and message presence and accepts a validated namespace/code pair, scope/Origin/code fallback or one prepared definition.
+Attachment/clearing reconstruct a separate Error; an already suitable Error
+passes through unchanged. See the [Error contract](docs/error/README.md) for
+exact bounds and errors. The released 0.7.0 representation remains historical.
 
 ## Architecture and reference documentation
 
@@ -196,6 +181,8 @@ attach, derive, and clear reconstruction transitions.
   documentation convention
 - [Kernel catalog](docs/kernel-catalog.md): reusable types, seams, and
   compatibility paths
+- [Error Classification](docs/error/README.md): candidate public contract, optional
+  construction and migration from released 0.7.0
 - [New Identity Gateway](docs/gateway/new_identity/README.md): owned Response and
   builder, construction and migration from the pre-0.7.0 API
 - [Operational logging](docs/logging/README.md): synchronous Logger, explicit no-op,
@@ -209,7 +196,8 @@ attach, derive, and clear reconstruction transitions.
 - [README standard](docs/readme-standard.md): required structure and content
   rules for this README
 - [Changelog](CHANGELOG.md): release history, compatibility notes and
-  migration guidance, including the 0.4.0 Error provenance transition
+  migration guidance, including the candidate Error Classification break and
+  historical 0.4.0 provenance transition
 - Rustdoc: generated API reference from the public source documentation
 
 ## Examples
@@ -221,7 +209,7 @@ cargo run --example value_object_and_entity
 cargo run --example gateway_usecase_composition
 cargo run --example async_gateway_usecase_composition
 cargo run --example unit_success_payload
-cargo run --example error_provenance
+cargo run --example error_origin
 ```
 
 ## Verification

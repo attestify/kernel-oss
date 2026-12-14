@@ -104,7 +104,6 @@ Format/check these fixtures explicitly with Rust edition 2024; ordinary Cargo
 formatting need not discover intentionally invalid fixture implementations.
 Preserve the discovery baseline below; new tests do not replace its obligations.
 
-
 New Identity Gateway Response behavior is tested in
 `src/gateway/new_identity/response/tests.rs`; marker tests remain in
 `src/gateway/new_identity/tests.rs`. Those marker tests and
@@ -120,6 +119,55 @@ Generated manifests, lockfile and isolated output remain under
 and assertion unwinding. The temporary lock is not the root locked resolution.
 Format these fixture roots explicitly with Rust edition 2024. Preserve the
 existing guarded test-discovery census and required behaviors.
+
+### Error Classification tests and compiler controls
+
+Focused Error and builder behavior remains in `src/error/tests.rs`. OriginNamespace,
+OriginCode, Classification, Audience and Kind have ordinary sibling tests under
+their dedicated `src/error/value/<type_name>/` homes. Raw Origin input has its
+own ordinary companion. Conversion-only and formatter-failure witness fidelity
+is verified under `tests/error_classification_support/value/{into_string_probe,failing_writer}/`
+before actual public API observations; neither helper claims a Kernel target. Reference forwarding is
+tested in `src/error/error_definition/realization/tests.rs`; all tests use
+the declared production interface and ordinary construction. Classification, Namespace and Code use only their `error` root imports;
+there is no `error::provenance` module. These module tests supplement
+the unchanged public/example/compiler controls and discovery baseline below. `tests/error_origin_public_api.rs`
+retains its version-neutral target name and imports the real teaching modules
+under `examples/error_origin/value/`. Those modules have ordinary companions;
+`examples/error_origin/tests.rs` checks the complete silent example's mappings.
+No dictionary is exported by Kernel. The test-only retrieval probe under
+`tests/error_classification_support/value/retrieval_probe/` has separate direct
+constructor/retrieval tests before its counts support builder claims.
+
+`tests/error_classification_compile.rs` has an independent parent test for each
+of 34 roots in `tests/fixtures/error_classification/`: one positive and 33 intended
+rejections. The missing/wrong-method roots load their corresponding invalid
+implementation module under `value/`. Each negative first builds and silently
+runs the actual positive, then requires its expected diagnostic code and named
+obligation; a missing dependency/import/cache does not count. Cases cover completed
+typed const/static validation, static lifetimes, required definition signatures,
+removed ErrorOrigin names, raw constructor/setter routes and reserved roles,
+removed APIs, private immutable construction and unavailable traits.
+
+The std-only harness uses installed Cargo, edition 2024 and the actual root path
+under `target/error-classification-contract-<process-id>/<case>/`. It generates
+its own lock offline, builds/checks locked offline, preserves the root lock, and
+cleans manifests, locks and outputs on ordinary return or assertion unwinding.
+`--nocapture` retains each generated manifest/lock and intended diagnostic in the
+test output before cleanup. No new framework or dependency is added. Run:
+
+```text
+cargo test --test error_origin_public_api --locked --offline
+cargo test --example error_origin --locked --offline
+cargo test --test error_classification_compile --locked --offline -- --nocapture
+```
+
+Explicitly format all real `tests/fixtures/error_classification/**/*.rs` files
+with edition 2024, excluding AppleDouble files. Intentionally invalid roots/support
+modules may be absent from ordinary Cargo formatting discovery. These new tests
+supplement the existing discovery baseline; they do not lower its census or
+replace NI/Logger/Handler, URL or NFC obligations. Source tests and compiler
+controls do not establish downstream adoption or composed consumer qualification.
 
 ### Generator tests and checks
 

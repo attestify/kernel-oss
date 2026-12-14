@@ -46,25 +46,36 @@ request objects before callers cross use case or gateway seams.
 
 ## Errors
 
+The table describes the **unreleased 0.8.0 candidate**. Released0.7.0 uses the
+older Descriptor/schema-version/current/origin API; it does not contain
+Classification, ErrorDefinition or ErrorBuilder. See the
+[Error contract and migration](error/README.md#availability-and-effectivity) for
+the implemented typed Origin/fifteen-Kind profile. The table below describes
+this actual candidate API.
+
 | Type | Module Path | Construction | Reuse Guidance |
 | --- | --- | --- | --- |
-| `Error` | `kernel_oss::error::Error` | `new`, `for_user`, `for_system` | Use as the normal `Result<Response, Error>` failure value. These three direct constructors are the deliberate small/infallible Kernel exception; there is no `ErrorBuilder`. Initial construction has no provenance input. |
-| `ErrorProvenanceNamespace` | `kernel_oss::error::ErrorProvenanceNamespace` | `try_new` | Use for a bounded lowercase semantic-owner namespace; do not use it for product data or diagnostics. |
-| `ErrorProvenanceCode` | `kernel_oss::error::ErrorProvenanceCode` | `try_new` | Use for a bounded lowercase semantic code owned by the descriptor's namespace. |
-| `ErrorProvenanceSchemaVersion` | `kernel_oss::error::ErrorProvenanceSchemaVersion` | `try_new` | Use for a nonzero descriptor schema version. |
-| `ErrorProvenanceDescriptor` | `kernel_oss::error::ErrorProvenanceDescriptor` | `new` | Compose already-valid bounded values; no cross-field validation exists. |
-| `ErrorProvenance` | `kernel_oss::error::ErrorProvenance` | Error transitions only | Inspect current and optional origin descriptors; consumers cannot construct a chain. |
+| `Error` | `kernel_oss::error::Error` | `new`, `for_user`, `for_system`; optional `builder()` | Normal `Result<T, Error>` failure value. Direct construction is infallible/unclassified; the optional builder requires audience/kind/message presence. |
+| `ErrorBuilder` | `kernel_oss::error::ErrorBuilder` | `Error::builder()` / empty `Default` | Consuming setters; supply no classification, a validated namespace/code pair, scope/Origin/code fallback, or one prepared definition. `try_build` validates exact presence/pairing/precedence. |
+| `Kind` | `kernel_oss::error::Kind` | Exactly 15 unit variants | Select the established operation meaning under the [Kind contract](error/README.md#kind-selection); location, transport and message text do not determine it. |
+| `ErrorDefinition` | `kernel_oss::error::ErrorDefinition` | Implement required `error(&self) -> Classification` | Return an already prepared identity; no occurrence fields or preparation side effects. Builder retrieves once during collection and owns the returned value. |
+| `Origin<T>` | `kernel_oss::error::Origin` | 34 closed enum variants carrying contract text | Unvalidated typed role input; explicit fixed scope is supplied separately. GatewayEventHandler is reserved. |
+| `OriginNamespace` | `kernel_oss::error::OriginNamespace` | `try_new(scope, Origin<T>)`; const `try_new_static(scope, Origin<&'static str>)` | Exact suffix-free error ARN grammar, 34 callable roles, 128 ASCII bytes maximum; fixed semantic-owner identity, never runtime data. |
+| `OriginCode` | `kernel_oss::error::OriginCode` | `try_new`; const `try_new_static` | 1–64 ASCII bytes matching `[a-z][a-z0-9_]*`; semantic meaning belongs to its namespace. |
+| `Classification` | `kernel_oss::error::Classification` | const `new(namespace, code)` from validated values | One immutable bounded pair; no schema version, origin/history or cross-field validator. Implements ErrorDefinition; a dictionary is optional. |
 
-Attach provenance only with `Error::try_with_attached_provenance` when it is
-absent. Derive once with `Error::try_with_derived_provenance` when only a
-current descriptor is present. Clear it with `Error::without_provenance` when a
-caller must return the same outer error without semantic provenance. This is not
-a general metadata, transport-diagnostic, callback, or source-chain API.
+Classification, OriginNamespace and OriginCode are exported
+only from `kernel_oss::error`; there is no `error::provenance` module.
+There are no crate-root aliases. `Error::classification` borrows the optional
+pair; `has_classification` compares the full pair. Attach only while absent with
+`try_with_attached_classification`; clear with `without_classification`. Both
+reconstruct a separate Error and preserve the original. An already suitable Error
+passes through unchanged. No derive/origin/source-chain or arbitrary metadata API
+remains in this candidate.
 
-Those operations immutably reconstruct a new `Error`; they are not builder
-finalization, mutation, or generic field setters. A semantic owner creates its
-validated immutable definition set through `try_new()` and exposes named
-descriptor accessors. Kernel supplies no product descriptor meaning.
+The [typed Error origin design](error/design.md) explains runtime/static
+construction, private bounded assembly, builder precedence and ownership.
+Origin is construction input, not a finalized Value or history container.
 
 ## Value Objects
 

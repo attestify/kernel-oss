@@ -1,5 +1,5 @@
 @startuml
-title Kernel New Identity Gateway - Owned Response contract
+title Kernel New Identity Gateway - Prospective Error mapping revision
 hide footbox
 participant Consumer
 participant "New Identity Gateway\n(sync or async contract)" as Gateway
@@ -8,16 +8,16 @@ participant "Response finalization\n(Kernel support)" as Finalize
 Consumer -> Gateway: execute() - no Request
 Gateway -> Driver: fulfill the same invocation
 alt existing bounded Driver failure
-  Driver --> Gateway: existing Error + provenance
+  Driver --> Gateway: existing Error + optional Classification
   Gateway --> Consumer: unchanged Error
 else prepare success payload
   Driver -> Finalize: finalize pending typed ULID
   alt candidate omitted
-    Finalize --> Driver: System / ProcessingFailure\n"A new identity response requires an identity."
+    Finalize --> Driver: System / InvalidInput\n"A new identity response requires an identity."
     Driver --> Gateway: same construction Error
     Gateway --> Consumer: Error; no Response
   else nil candidate
-    Finalize --> Driver: System / ProcessingFailure\n"A new identity response cannot contain a nil identity."
+    Finalize --> Driver: System / InvalidInput\n"A new identity response cannot contain a nil identity."
     Driver --> Gateway: same construction Error
     Gateway --> Consumer: Error; no Response
   else nonzero candidate

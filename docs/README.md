@@ -10,6 +10,7 @@ provides the detailed API reference; generate it with
 
 | Area | Guide | What it explains |
 | --- | --- | --- |
+| Errors | [Error Classification and optional builder](error/README.md) | Unreleased0.8.0 candidate: optional one-pair identity, direct/builder construction and migration; unavailable in released 0.7.0. |
 | Logging | [Operational logging](logging/README.md) | Construct and share a Logger, choose a no-op, implement the interface safely and migrate legacy callers. |
 | Text | [NFC text](values/text/README.md) | Construct canonical text and understand normalization behavior. |
 | URLs | [URL value](values/uri/url/README.md) | Parse, resolve and update URLs; handle errors and sensitive values. |
@@ -18,6 +19,8 @@ provides the detailed API reference; generate it with
 | Upgrading | [Changelog](../CHANGELOG.md) | Release changes, compatibility and migration guidance. |
 
 ## Design and contributor references
+
+- [Typed Error origin design](error/design.md) explains the current typed Origin constructors, private assembly and ownership.
 
 - [Logging design](logging/design.md) explains behavior and ownership boundaries.
 - [Logging source layout](logging/source-layout.md) maps implementation and tests.
@@ -61,6 +64,9 @@ The current area layout follows this organization:
 docs/
   README.md                 Documentation index and this convention
   kernel-catalog.md         Cross-library public API discovery
+  error/
+    README.md               Error Classification and optional builder
+    design.md               Typed Origin construction and ownership
   logging/
     README.md               Using Logger and NoOpLogger
     design.md               Ownership and behavior rationale

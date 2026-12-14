@@ -378,7 +378,8 @@ impl DeactivateUserClient for FailingDeactivateUserClient {
 }
 
 fn deactivate_user_client_error() -> Error {
-    Error::for_system(Kind::GatewayError, "The deactivate user client failed.")
+    // This fixture represents a required deactivation dependency currently unable to serve.
+    Error::for_system(Kind::Unavailable, "The deactivate user client failed.")
 }
 
 /// Runs the unit-success-payload example.

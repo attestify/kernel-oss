@@ -5,6 +5,74 @@ Version headings identify crate releases; unreleased work is explicitly marked.
 This consolidates the existing release documents, not a complete history of all
 earlier releases.
 
+## 0.8.0 — Unreleased candidate
+
+Candidate crate version: `0.8.0`. No release tag or publication is claimed.
+Tags use plain version numbers without a prefix. The Error consumer contract
+and delivery records do not define an additional Kernel release tag.
+
+### Changed
+
+- Breaking: Error carries at most one optional immutable `Classification`
+  containing namespace and code. Descriptor/schema-version/current/origin/history
+  and the old provenance accessor/attach/derive/clear APIs are removed.
+- `OriginNamespace::try_new(scope, Origin<T>)` replaces full-ARN input and the
+  longer ErrorOriginNamespace name. 34 closed callable roles use suffix-free
+  `arn:error:<scope>:<role>:<contract>` text with individual slug validation and
+  a whole 128-byte ASCII bound. GatewayEventHandler remains reserved.
+  `OriginCode` replaces ErrorOriginCode and retains the 1–64-byte lowercase
+  ASCII/underscore grammar. Both finalized Values expose canonical borrowed text,
+  Value and Display; no input is normalized or raw namespace bypass supplied.
+- Kind now has exactly 15 categories. Retired location/generic/length categories
+  require cause-specific consumer migration; no universal replacement is supplied.
+- NI missing/nil construction becomes System/InvalidInput with the same exact
+  messages and unclassified rejection. Duplicate Classification attachment becomes
+  System/FailedPrecondition with the same message and original Error preserved.
+- New const `try_new_static` constructors permit completed typed const/static
+  definitions using the same validators as the fallible owned runtime path.
+  Classification composes already validated values without cross-field validation.
+- Optional nongeneric `ErrorBuilder` collects required audience/kind/message and
+  either no classification, a validated namespace/code pair, scope/Origin/code
+  fallback, or one prepared `ErrorDefinition`. Explicit namespace overrides unused
+  fallback without validating it.
+  It owns the collected values; the definition is retrieved once at collection.
+  Last assignment wins within each slot. Finalization rejects mixed forms,
+  incomplete inputs and invalid used namespace/code input with the documented exact precedence.
+- `ErrorDefinition::error(&self) -> Classification` supports prepared values,
+  owned/borrowed definitions and shared trait-object references. Dictionaries are
+  optional semantic-owner conveniences, not Kernel registries or exports.
+
+### Preserved
+
+- Existing direct Error constructors remain infallible, accept the same outer
+  fields/messages and start unclassified. Public outer fields, message-only
+  Display and complete equality remain; Error still has no Hash, Copy or Default.
+- Immutable attachment rejects an already classified Error; clearing and ordinary
+  pass-through preserve the original and all outer fields. NI sync/async Gateway
+  and Handler consumers preserve the complete Error. NI missing/nil failures
+  retain their exact messages, unclassified rejection and non-nil success contract.
+- Shared roles, ResponseFuture, Logger/no-op, URL/NFC, general ULID and unrelated
+  APIs are retained. No dependency is added/updated; the existing dev pin remains.
+  Historical tags and release notes retain their original meaning.
+
+### Consumer migration
+
+Read the [Error contract](docs/error/README.md#compatibility-and-migration) before
+upgrading from 0.7.0. Replace Descriptor(namespace, version, code) with
+Classification(namespace, code); remove version/current/origin assumptions.
+Author reviewed fixed semantic-owner identities; supply scope and typed Origin
+instead of a full ARN, and remove realization suffixes only after reviewing their
+actual meanings. Review exhaustive Kind matches and cause-specific mappings.
+Use `classification`/`has_classification`, `try_with_attached_classification` and
+`without_classification`; no automatic derivation/history or compatibility alias
+is provided. Keep the ordinary `Result<T, Error>` failure channel. The builder is
+optional and does not replace the three direct constructors.
+
+Rebuild and verify consumers against one actual resolved Kernel source identity.
+This candidate does not establish facade/proprietary adoption, Application/product
+qualification or release availability. Keep published 0.7.0 coordinates until an
+actual implementing immutable release is published and accepted by the consumer.
+
 ## 0.7.0 — 2026-10-26
 
 Release tag: `0.7.0`. Tags use plain version numbers, without a prefix.

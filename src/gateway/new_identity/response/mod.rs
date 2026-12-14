@@ -1,6 +1,6 @@
 //! Parent-owned New Identity success payload and consuming finalization.
 //!
-//! Blueprint: kernel-new-identity-gw@0.1.0
+//! Blueprint: kernel-new-identity-gw@0.2.0
 //! Blueprint type: gateway
 //! Role: response
 //! Verification targets: NI-T01, NI-T02, NI-T03, NI-T04, NI-T05, NI-T06, NI-T10, NI-T11, NI-T12, NI-T13, NI-T16
@@ -86,9 +86,13 @@ impl NewIdentityResponseBuilder {
     ///
     /// # Errors
     ///
-    /// Returns System/ProcessingFailure with initially absent provenance and
+    /// Returns System/InvalidInput with initially absent Classification and
     /// exactly "A new identity response requires an identity." when absent, or
     /// "A new identity response cannot contain a nil identity." when nil.
+    /// Kernel contract: attestify/kernel-oss/docs/error/README.md#verification-boundary
+    /// Kernel contract revision: sha256:974ce01cdd3ed5715df833ba031e58e706f44d18ba820b49228a33746ad075c4
+    /// Kernel contract targets: EC-T16
+    /// Role: implementation
     pub fn try_build(mut self) -> Result<NewIdentityResponse, Error> {
         let identity = self.validate_identity()?;
         Ok(NewIdentityResponse { identity })
@@ -98,13 +102,13 @@ impl NewIdentityResponseBuilder {
     fn validate_identity(&mut self) -> Result<ULID, Error> {
         let identity = self.identity.take().ok_or_else(|| {
             Error::for_system(
-                Kind::ProcessingFailure,
+                Kind::InvalidInput,
                 "A new identity response requires an identity.",
             )
         })?;
         if identity.value() == 0 {
             return Err(Error::for_system(
-                Kind::ProcessingFailure,
+                Kind::InvalidInput,
                 "A new identity response cannot contain a nil identity.",
             ));
         }

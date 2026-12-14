@@ -16,9 +16,13 @@ pub const SIGNATURE_TYPES: &[(SignatureType, &str)] = &[(SignatureType::SHA256, 
 ///
 /// ## Errors
 ///
-/// All errors returned from the function must be for the [`Audience::System`](crate::error::Audience::System) and below are the two [`Kind`]s of errors that can be returned:
+/// All errors returned from the function must be for the [`Audience::System`](crate::error::Audience::System) and use the following failure policy:
 ///  *  [`Kind::InvalidInput`] - The `&Vec<u8>` argument is an empty vector.
-///  * [`Kind::ProcessingFailure`] - The signature algorithm failed to sign the data.
+///
+/// Other signing failures use the most specific supported [`Kind`] justified by
+/// the implementation's established cause. [`Kind::Unknown`] is permitted only
+/// for a declared opaque/unrecognized fallback when no more specific cause is
+/// established; missing analysis is insufficient. Classification remains optional.
 ///
 pub type SignatureAlgorithm = fn(&Vec<u8>) -> Result<Signature, Error>;
 

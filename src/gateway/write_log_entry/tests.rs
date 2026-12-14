@@ -97,7 +97,8 @@ fn request_builder_rejects_whitespace_context_error() {
 /// structured error context without collapsing one into the other.
 #[test]
 fn request_builder_preserves_message_and_error_success() {
-    let expected_error = Error::for_system(Kind::GatewayError, "The provider failed.");
+    // This fixture represents a required provider that is currently unable to serve.
+    let expected_error = Error::for_system(Kind::Unavailable, "The provider failed.");
 
     let result = WriteLogEntryRequest::builder()
         .level(LogLevel::Error)
@@ -181,7 +182,7 @@ fn write_log_entry_fixture(request: WriteLogEntryRequest) -> Result<(), Error> {
     }
 
     Err(Error::for_system(
-        Kind::ProcessingFailure,
+        Kind::InvalidInput,
         "The log entry fixture rejected the request.",
     ))
 }

@@ -1,9 +1,6 @@
 //! Public consumer coverage for typed delivery, Domain binding and Error identity.
 
-use kernel_oss::error::{
-    Error, ErrorProvenanceCode, ErrorProvenanceDescriptor, ErrorProvenanceNamespace,
-    ErrorProvenanceSchemaVersion, Kind,
-};
+use kernel_oss::error::{Classification, Error, Kind, Origin, OriginCode, OriginNamespace};
 use kernel_oss::usecase_event_handler::{NoOpUsecaseEventHandler, UsecaseEventHandler};
 use std::rc::Rc;
 use std::sync::{Arc, Mutex};
@@ -25,7 +22,7 @@ impl UsecaseEventHandler for Output {
     fn handle(&self, event: ReadEvent) -> Result<(), Error> {
         self.0
             .lock()
-            .map_err(|_| Error::for_system(Kind::ProcessingFailure, "Output lock is poisoned."))?
+            .map_err(|_| Error::for_system(Kind::FailedPrecondition, "Output lock is poisoned."))?
             .push(event.0);
         Ok(())
     }
@@ -78,9 +75,14 @@ fn base_supports_non_send_input_with_synchronous_consumption_success() {
     assert_eq!(Rc::strong_count(&input), 1);
 }
 
-/// Trait-object dispatch preserves the full returned Error, including provenance.
+/// Trait-object dispatch preserves the full returned Error, including optional Classification.
+/// Kernel contract: attestify/kernel-oss/docs/error/README.md#verification-boundary
+/// Kernel contract revision: sha256:974ce01cdd3ed5715df833ba031e58e706f44d18ba820b49228a33746ad075c4
+/// Kernel contract targets: EC-T16
+/// Role: test
+/// Test size: SM
 #[test]
-fn delivery_error_preserves_error_and_provenance() {
+fn delivery_error_preserves_complete_classified_error() {
     struct FailedDelivery(Error);
     impl UsecaseEventHandler for FailedDelivery {
         type Event = ReadEvent;
@@ -90,22 +92,47 @@ fn delivery_error_preserves_error_and_provenance() {
     }
     impl ReadHandler for FailedDelivery {}
 
-    let descriptor = |code| {
-        ErrorProvenanceDescriptor::new(
-            ErrorProvenanceNamespace::try_new("handler.test").expect("valid test namespace"),
-            ErrorProvenanceSchemaVersion::try_new(1).expect("nonzero test version"),
-            ErrorProvenanceCode::try_new(code).expect("valid test code"),
-        )
-    };
-    let plain = Error::for_system(Kind::ProcessingFailure, "Delivery failed.");
+    let classification = Classification::new(
+        OriginNamespace::try_new("example", Origin::UsecaseEventHandler("read-handler"))
+            .expect("valid synthetic namespace"),
+        OriginCode::try_new("delivery_failed").expect("valid synthetic code"),
+    );
+    let plain = Error::for_system(Kind::FailedPrecondition, "Delivery failed.");
     let attached = plain
-        .try_with_attached_provenance(descriptor("origin"))
-        .expect("plain error accepts provenance");
-    let derived = attached
-        .try_with_derived_provenance(descriptor("current"))
-        .expect("attached error accepts derivation");
-    for expected in [plain, attached, derived] {
+        .try_with_attached_classification(classification)
+        .expect("classification absent");
+    for expected in [plain, attached] {
         let handler: Arc<dyn ReadHandler> = Arc::new(FailedDelivery(expected.clone()));
         assert_eq!(handler.handle(ReadEvent(1)), Err(expected));
     }
+}
+
+/// The test-owned handler refuses a poisoned output prerequisite before pushing.
+/// Full Result equality covers the exact unclassified Error; the existing vector
+/// and poison state remain unchanged. This adds no production Handler policy.
+/// Kernel contract: attestify/kernel-oss/docs/error/README.md#verification-boundary
+/// Kernel contract revision: sha256:974ce01cdd3ed5715df833ba031e58e706f44d18ba820b49228a33746ad075c4
+/// Kernel contract targets: EC-T16
+/// Role: test
+/// Test size: SM
+#[test]
+fn poisoned_output_refuses_delivery_error() {
+    let output = Arc::new(Output(Mutex::new(vec![7])));
+    let poisoning = Arc::clone(&output);
+    let worker = std::thread::spawn(move || {
+        let _guard = poisoning.0.lock().expect("healthy setup lock");
+        panic!("deliberate test-owned lock poisoning");
+    });
+    assert!(worker.join().is_err());
+    let handler: &dyn ReadHandler = output.as_ref();
+    assert_eq!(
+        handler.handle(ReadEvent(9)),
+        Err(Error::for_system(
+            Kind::FailedPrecondition,
+            "Output lock is poisoned."
+        ))
+    );
+    assert!(output.0.is_poisoned());
+    let preserved = output.0.lock().expect_err("poison remains").into_inner();
+    assert_eq!(*preserved, [7]);
 }

@@ -1,14 +1,23 @@
 # New Identity Gateway
 
+**Error mapping revision — unreleased source.** The local 0.8.0 candidate
+implements the selected [Error contract](../../error/README.md#availability-and-effectivity):
+missing or nil identity construction returns System/InvalidInput, retaining the
+exact messages, unclassified rejection and non-nil success/state/ordering behavior.
+Released 0.7.0 retains System/ProcessingFailure and consumer/blueprint revision 0.1.0.
+The local 0.8.0 implementation is not a release or a downstream adoption claim.
+
 [Documentation index](../../README.md) · [Kernel catalog](../../kernel-catalog.md)
 
 Contract identity: **Kernel OSS New Identity Gateway consumer contract, revision
-0.1.0**. This revision identifies the consumer document, not a crate version or
+0.2.0**. This revision identifies the consumer document, not a crate version or
 Git release tag.
 
 The owned Response and builder are available in **Kernel OSS 0.7.0**, Git tag
 `0.7.0`. The earlier 0.6.0 markers return bare `ULID`. Consumer contract revision
-0.1.0 identifies this document; it is not the Kernel crate version or release tag.
+0.2.0 identifies this document; it is not the Kernel crate version or release tag.
+The released0.7.0 tag retains consumer/blueprint revision0.1.0. The revised
+construction-error profile is specified by kernel-new-identity-gw@0.2.0.
 
 ## Purpose and boundary
 
@@ -140,18 +149,24 @@ a nil Response.
 
 ## Finalization results and errors
 
-| Pending candidate | Exact result |
-| --- | --- |
-| Absent | `Error::for_system(Kind::ProcessingFailure, "A new identity response requires an identity.")` |
-| `ULID::nil()` | `Error::for_system(Kind::ProcessingFailure, "A new identity response cannot contain a nil identity.")` |
-| Any nonzero Kernel ULID | A finalized Response containing that exact Value |
+| Pending candidate | Released 0.7.0 result | Unreleased local 0.8.0 result |
+| --- | --- | --- |
+| Absent | `Error::for_system(Kind::ProcessingFailure, "A new identity response requires an identity.")` | `Error::for_system(Kind::InvalidInput, "A new identity response requires an identity.")` |
+| `ULID::nil()` | `Error::for_system(Kind::ProcessingFailure, "A new identity response cannot contain a nil identity.")` | `Error::for_system(Kind::InvalidInput, "A new identity response cannot contain a nil identity.")` |
+| Any nonzero Kernel ULID | Finalized Response containing that exact Value | Same finalized non-nil Response behavior |
 
-Both construction errors have `Audience::System`, `Kind::ProcessingFailure` and
-initially absent provenance. Their messages include no candidate or native
-diagnostic. They describe an output-construction fault in a no-input capability,
-not an invalid caller request. The wrapper adds no Error kind or blanket mapping.
-Existing bounded Driver errors propagate unchanged, including existing
-provenance. Consuming applications retain responsibility for safe outward error
+Both failure profiles have Audience::System and initially absent Classification.
+The revised System/InvalidInput means the builder rejected missing/invalid
+construction input. The Gateway has no caller Request, but its response builder
+still has a construction candidate. Correct rejection protects the non-nil
+invariant; it is not evidence that a finalized Response guarantee was violated.
+Each exact message discloses no candidate or native diagnostic. Presence remains
+checked before nil, later setter values win, clones finalize independently and
+no Response, generation, I/O or successful state commit is produced by rejection.
+A revision changes no incoming Driver error category or blanket error mapping.
+
+Existing bounded Driver errors propagate unchanged, including any existing
+Classification. Consuming applications retain responsibility for safe outward error
 mapping.
 
 Non-nil is the additional Response invariant. General Kernel ULID continues to
@@ -204,10 +219,11 @@ transition.
 
 The already deprecated
 `kernel_oss::gateway::identity::IdentityGateway::generate() -> Result<ULID, Error>`
-retains its existing signature and behavior. Existing Error/provenance behavior,
-shared Gateway roles and ResponseFuture remain unchanged. This contract supplies
-no transport schema, protocol change, sequence implementation or external
-consumer migration.
+retains its existing signature and behavior. This Gateway preserves the complete
+Error; shared Gateway roles and ResponseFuture remain unchanged. The separate
+unreleased 0.8.0 Error update replaces 0.7.0 provenance with optional Classification;
+see the [Error contract](../../error/README.md). This Gateway supplies no transport
+schema, protocol change, sequence implementation or external consumer migration.
 
 This breaking change is introduced in Kernel OSS 0.7.0. Pin immutable tag
 `0.7.0`, rebuild and verify consumers against their actual resolved crate
@@ -226,13 +242,14 @@ promises. See [installation and versioning](../../../README.md) and
 Before claiming implementation or availability, verify against the actual source:
 
 - Empty and nil finalization reject with the exact bounded errors and absent
-  provenance; nonzero boundary Values are accepted unchanged.
+  classification; nonzero boundary Values are accepted unchanged.
 - Replacing a candidate, cloning builders and Responses, equality, immutable
   access and exact redacted Debug follow the contract.
 - External sync/async implementations and marker trait-object calls use the real
   library; old bare-ULID marker implementations and construction bypasses fail
   for their intended reason.
-- Legacy identity behavior, Error/provenance and shared roles remain compatible.
+- Legacy identity behavior and shared roles remain compatible; this Gateway
+  preserves the complete Error of the selected Kernel version.
 - Consumer examples, catalog, migration guidance, package contents and the full
   [Kernel verification baseline](../../../README.md#verification) are checked.
 

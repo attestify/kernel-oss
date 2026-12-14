@@ -123,7 +123,7 @@ routing, timing or operator notification. No-op is absence of logging, not failu
 | LOG-T09 | invariant | Canonical public exports, independent OSS build | External imports and dependency/build review |
 | LOG-T10 | invariant | Legacy Logger and all WriteLogEntry behavior retained | Existing tests, exact public-signature/validation/error/adaptor comparison |
 | LOG-T11 | invariant | Docs faithfully state no receipt/no panic or latency guarantee and accepted concrete policy | Document-to-approved-contract review, no backend claims |
-| LOG-T12 | invariant | Existing Error/provenance, Usecase/Gateway/Handler APIs unaffected | Full baseline, scoped diff/public API preservation review |
+| LOG-T12 | invariant | Logger preserves the selected version's complete business Error and Usecase/Gateway/Handler behavior | Full baseline, scoped diff/public API preservation review |
 
 ## Traceability
 
@@ -141,3 +141,8 @@ and Layout IDs are maintained in the [source layout](source-layout.md).
 The consumer contract owns the diagnostic policy. Concrete implementations and
 consuming applications own their separate integration and qualification; this
 library design does not establish those outcomes.
+
+The Error representation follows the selected Kernel version; the separate
+unreleased 0.8.0 [Error contract](../error/README.md) replaces 0.7.0 provenance.
+LOG-T12 constrains Logger effects on business results; it does not claim that
+unrelated Error API evolution is source compatible across Kernel versions.

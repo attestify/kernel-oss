@@ -507,7 +507,7 @@ mod example_runtime {
         match future.as_mut().poll(&mut context) {
             Poll::Ready(result) => result,
             Poll::Pending => Err(Error::for_system(
-                Kind::ProcessingFailure,
+                Kind::FailedPrecondition,
                 "The async example future is pending, provide an executor to complete it.",
             )),
         }

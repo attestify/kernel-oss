@@ -411,7 +411,10 @@ impl StaticNewIdentityGatewayBuilder {
     }
 }
 
-/// Blueprint: kernel-new-identity-gw@0.1.0
+/// Kernel contract: attestify/kernel-oss/docs/error/README.md#verification-boundary
+/// Kernel contract revision: sha256:974ce01cdd3ed5715df833ba031e58e706f44d18ba820b49228a33746ad075c4
+/// Kernel contract targets: EC-T16, EC-T18
+/// Blueprint: kernel-new-identity-gw@0.2.0
 /// Blueprint type: gateway
 /// Role: implementation
 /// Verification targets: NI-T07, NI-T15
@@ -429,7 +432,7 @@ impl VoidGateway for StaticNewIdentityGateway {
     ///
     /// # Errors
     ///
-    /// Returns the Response's System/ProcessingFailure Error if the configured
+    /// Returns the Response's System/InvalidInput Error if the configured
     /// identity is nil; no generation or external operation is attempted.
     fn execute(&self) -> Result<Self::Response, Error> {
         NewIdentityResponse::builder()
