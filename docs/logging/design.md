@@ -143,6 +143,6 @@ consuming applications own their separate integration and qualification; this
 library design does not establish those outcomes.
 
 The Error representation follows the selected Kernel version; the separate
-unreleased 0.8.0 [Error contract](../error/README.md) replaces 0.7.0 provenance.
+0.8.0 [Error contract](../error/README.md) replaces 0.7.0 provenance.
 LOG-T12 constrains Logger effects on business results; it does not claim that
 unrelated Error API evolution is source compatible across Kernel versions.

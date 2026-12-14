@@ -10,7 +10,7 @@ provides the detailed API reference; generate it with
 
 | Area | Guide | What it explains |
 | --- | --- | --- |
-| Errors | [Error Classification and optional builder](error/README.md) | Unreleased0.8.0 candidate: optional one-pair identity, direct/builder construction and migration; unavailable in released 0.7.0. |
+| Errors | [Error Classification and optional builder](error/README.md) | 0.8.0: optional one-pair identity, direct/builder construction and migration; unavailable in 0.7.0. |
 | Logging | [Operational logging](logging/README.md) | Construct and share a Logger, choose a no-op, implement the interface safely and migrate legacy callers. |
 | Text | [NFC text](values/text/README.md) | Construct canonical text and understand normalization behavior. |
 | URLs | [URL value](values/uri/url/README.md) | Parse, resolve and update URLs; handle errors and sensitive values. |

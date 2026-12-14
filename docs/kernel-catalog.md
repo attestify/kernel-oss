@@ -46,12 +46,12 @@ request objects before callers cross use case or gateway seams.
 
 ## Errors
 
-The table describes the **unreleased 0.8.0 candidate**. Released0.7.0 uses the
+The table describes the **Kernel OSS 0.8.0 Error API**. Version0.7.0 uses the
 older Descriptor/schema-version/current/origin API; it does not contain
 Classification, ErrorDefinition or ErrorBuilder. See the
 [Error contract and migration](error/README.md#availability-and-effectivity) for
 the implemented typed Origin/fifteen-Kind profile. The table below describes
-this actual candidate API.
+this 0.8.0 API.
 
 | Type | Module Path | Construction | Reuse Guidance |
 | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ pair; `has_classification` compares the full pair. Attach only while absent with
 `try_with_attached_classification`; clear with `without_classification`. Both
 reconstruct a separate Error and preserve the original. An already suitable Error
 passes through unchanged. No derive/origin/source-chain or arbitrary metadata API
-remains in this candidate.
+remains in the 0.8.0 API.
 
 The [typed Error origin design](error/design.md) explains runtime/static
 construction, private bounded assembly, builder precedence and ownership.

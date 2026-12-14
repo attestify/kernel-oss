@@ -179,7 +179,7 @@ similar names from different crate identities are interchangeable.
 The diagnostic policy above is self-contained. Concrete implementations own its
 execution and verification; the no-op has no sink failure or diagnostic behavior.
 
-The separate unreleased 0.8.0 [Error Classification migration](../error/README.md)
+The separate 0.8.0 [Error Classification migration](../error/README.md)
 changes the Error API; it does not change this Logger seam or permit a decorator
 to replace or mutate a wrapped business Result. Logger 0.6.0 compatibility claims
 retain their original release scope.

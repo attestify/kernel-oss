@@ -1,10 +1,9 @@
 # Kernel New Identity Gateway
 
-**Availability — revised Error profile, unreleased source.** This revision 0.2.0
-specifies System/InvalidInput for missing or nil NewIdentity construction. The
-local Kernel 0.8.0 candidate implements that mapping. Released Kernel 0.7.0
-implements blueprint 0.1.0 and retains System/ProcessingFailure. The local 0.8.0
-implementation is not a release or a downstream adoption claim.
+**Availability — Kernel OSS 0.8.0.** This revision 0.2.0 specifies
+System/InvalidInput for missing or nil NewIdentity construction. Kernel 0.8.0
+implements that mapping. Kernel 0.7.0 implements blueprint 0.1.0 and retains
+System/ProcessingFailure. This blueprint does not establish downstream adoption.
 
 [Blueprint metadata: `blueprint.toml`](./blueprint.toml)
 
@@ -168,7 +167,7 @@ fixtures become rejection cases. Retain the existing deprecated raw-ULID identit
 surface. No duplicate modern seam or automatic adapter conceals the break.
 Existing shared roles, future and general ULID remain intact. Error pass-through
 preserves the complete representation of the selected Kernel version. The separate
-unreleased 0.8.0 Error migration is documented in the [Error contract](../../error/README.md).
+0.8.0 Error migration is documented in the [Error contract](../../error/README.md).
 Facades must reuse exact types and consumers must verify actual resolved graph
 compatibility. Kernel OSS 0.7.0 introduces this API; earlier tags retain their
 original source contracts. See the [consumer migration guide](README.md#compatibility-and-migration).

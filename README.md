@@ -9,33 +9,33 @@ network, database, filesystem, or runtime orchestration.
 
 ## Add the crate
 
-Kernel OSS releases are immutable signed Git tags. Use **0.7.0**:
+Kernel OSS releases are immutable signed Git tags. Use **0.8.0**:
 
 ```toml
 [dependencies]
-kernel_oss = { git = "https://github.com/attestify/kernel-oss.git", tag = "0.7.0" }
+kernel_oss = { git = "https://github.com/attestify/kernel-oss.git", tag = "0.8.0" }
 ```
 
-Version 0.7.0 changes the New Identity Gateway markers to return a finalized
-`NewIdentityResponse` containing a non-nil ULID. Implementations and callers
-must migrate from the bare-ULID result. It retains operational logging from
-0.6.0, typed Usecase Event Handlers from 0.5.0 and bounded Error provenance
-from 0.4.0. See the [0.7.0 changelog](CHANGELOG.md#070--2026-10-26) for
-compatibility and migration.
+Version 0.8.0 introduces typed Error Origins, optional Classification,
+ErrorDefinition, ErrorBuilder and fifteen Kinds. It replaces the 0.7.0 Error
+provenance API. Rebuild consumers and review the
+[Error contract and migration](docs/error/README.md#availability-and-effectivity)
+and [0.8.0 changelog](CHANGELOG.md#080) before upgrading. The examples and catalog
+below describe 0.8.0; tag `0.7.0` does not provide those Error APIs.
 
-The current source checkout is the **unreleased 0.8.0 candidate**. It replaces
-0.7.0 Error provenance with optional Classification and adds ErrorDefinition and
-ErrorBuilder. The Error examples and catalog below describe that candidate;
-installing tag `0.7.0` does not provide those APIs. Keep that released tag pinned
-until an actual replacement release is published and verified. See the
-[Error contract and migration](docs/error/README.md#availability-and-effectivity),
-for the current typed Origin/fifteen-Kind API and breaking migration. This
-implemented candidate is not supplied by a released tag.
+Version 0.7.0 introduced the New Identity Gateway markers that return a finalized
+`NewIdentityResponse` containing a non-nil ULID. Version 0.8.0 retains that Response
+API and changes its missing/nil construction failures to System/InvalidInput with
+the same exact messages. Operational logging from 0.6.0 and typed Usecase Event
+Handlers from 0.5.0 remain. See the
+[New Identity guide](docs/gateway/new_identity/README.md) for construction and
+migration, and the [0.7.0 changelog](CHANGELOG.md#070--2026-10-26) for the earlier
+Response change.
 
 ## Main capabilities
 
 - `error::Error` with bounded audience/kind and optional immutable Classification;
-  direct constructors plus optional `ErrorBuilder` in the unreleased 0.8.0 candidate
+  direct constructors plus optional `ErrorBuilder`
 - reusable value objects and the `values::Value` role
 - `entity::Entity` and `response::ResponseFuture`
 - synchronous and asynchronous use-case roles
@@ -83,7 +83,7 @@ let text = NfcText::new("e\u{301}");
 assert_eq!(text.value(), "é");
 ```
 
-For the unreleased 0.8.0 candidate, construct an unclassified Error directly or
+With 0.8.0, construct an unclassified Error directly or
 collect a classified occurrence with the optional builder. A prepared
 Classification or semantic-owner dictionary is optional; this example uses the
 typed scope/Origin/code fallback. It is not a tag 0.7.0 recipe:
@@ -162,7 +162,7 @@ engine, generated table, or mutable internal state. Public Rust APIs are source
 contracts; the crate makes no stable memory-layout, FFI, or binary-ABI promise.
 
 Error Classification is bounded semantic identity, not a metadata channel. The
-candidate carries at most one namespace/code pair, with no version/current/origin
+Error carries at most one namespace/code pair, with no version/current/origin
 history, native diagnostics, source chain, arbitrary metadata or callback. Its
 namespace uses typed Origin input and the exact suffix-free error ARN grammar; its code is bounded ASCII.
 It is never derived from product payload or native diagnostic text. `Error`
@@ -181,7 +181,7 @@ exact bounds and errors. The released 0.7.0 representation remains historical.
   documentation convention
 - [Kernel catalog](docs/kernel-catalog.md): reusable types, seams, and
   compatibility paths
-- [Error Classification](docs/error/README.md): candidate public contract, optional
+- [Error Classification](docs/error/README.md): 0.8.0 public contract, optional
   construction and migration from released 0.7.0
 - [New Identity Gateway](docs/gateway/new_identity/README.md): owned Response and
   builder, construction and migration from the pre-0.7.0 API
@@ -196,7 +196,7 @@ exact bounds and errors. The released 0.7.0 representation remains historical.
 - [README standard](docs/readme-standard.md): required structure and content
   rules for this README
 - [Changelog](CHANGELOG.md): release history, compatibility notes and
-  migration guidance, including the candidate Error Classification break and
+  migration guidance, including the 0.8.0 Error Classification break and
   historical 0.4.0 provenance transition
 - Rustdoc: generated API reference from the public source documentation
 

@@ -1,11 +1,11 @@
 # New Identity Gateway
 
-**Error mapping revision — unreleased source.** The local 0.8.0 candidate
+**Error mapping revision — Kernel OSS 0.8.0.** Version 0.8.0
 implements the selected [Error contract](../../error/README.md#availability-and-effectivity):
 missing or nil identity construction returns System/InvalidInput, retaining the
 exact messages, unclassified rejection and non-nil success/state/ordering behavior.
 Released 0.7.0 retains System/ProcessingFailure and consumer/blueprint revision 0.1.0.
-The local 0.8.0 implementation is not a release or a downstream adoption claim.
+This API does not establish a downstream adoption or integration claim.
 
 [Documentation index](../../README.md) · [Kernel catalog](../../kernel-catalog.md)
 
@@ -13,8 +13,9 @@ Contract identity: **Kernel OSS New Identity Gateway consumer contract, revision
 0.2.0**. This revision identifies the consumer document, not a crate version or
 Git release tag.
 
-The owned Response and builder are available in **Kernel OSS 0.7.0**, Git tag
-`0.7.0`. The earlier 0.6.0 markers return bare `ULID`. Consumer contract revision
+The owned Response and builder were introduced in **Kernel OSS 0.7.0** and remain
+available in **0.8.0**, Git tag `0.8.0`. The earlier 0.6.0 markers return bare
+`ULID`. Consumer contract revision
 0.2.0 identifies this document; it is not the Kernel crate version or release tag.
 The released0.7.0 tag retains consumer/blueprint revision0.1.0. The revised
 construction-error profile is specified by kernel-new-identity-gw@0.2.0.
@@ -96,7 +97,7 @@ a privately owned Response field. Construction performs no parsing,
 normalization, clock observation, entropy acquisition, identity generation or
 persistence.
 
-Usage with Kernel OSS 0.7.0:
+Usage with Kernel OSS 0.8.0:
 
 ```rust
 use kernel_oss::gateway::new_identity::NewIdentityResponse;
@@ -149,7 +150,7 @@ a nil Response.
 
 ## Finalization results and errors
 
-| Pending candidate | Released 0.7.0 result | Unreleased local 0.8.0 result |
+| Pending candidate | Version 0.7.0 result | Version 0.8.0 result |
 | --- | --- | --- |
 | Absent | `Error::for_system(Kind::ProcessingFailure, "A new identity response requires an identity.")` | `Error::for_system(Kind::InvalidInput, "A new identity response requires an identity.")` |
 | `ULID::nil()` | `Error::for_system(Kind::ProcessingFailure, "A new identity response cannot contain a nil identity.")` | `Error::for_system(Kind::InvalidInput, "A new identity response cannot contain a nil identity.")` |
@@ -221,13 +222,14 @@ The already deprecated
 `kernel_oss::gateway::identity::IdentityGateway::generate() -> Result<ULID, Error>`
 retains its existing signature and behavior. This Gateway preserves the complete
 Error; shared Gateway roles and ResponseFuture remain unchanged. The separate
-unreleased 0.8.0 Error update replaces 0.7.0 provenance with optional Classification;
+0.8.0 Error update replaces 0.7.0 provenance with optional Classification;
 see the [Error contract](../../error/README.md). This Gateway supplies no transport
 schema, protocol change, sequence implementation or external consumer migration.
 
-This breaking change is introduced in Kernel OSS 0.7.0. Pin immutable tag
-`0.7.0`, rebuild and verify consumers against their actual resolved crate
-identities. Earlier tags retain their original API. Facades must re-export the
+The owned Response API was introduced in Kernel OSS 0.7.0; 0.8.0 adds the revised
+construction-error profile above. Pin immutable tag `0.8.0`, rebuild and verify
+consumers against their actual resolved crate identities. Earlier tags retain their
+original API. Facades must re-export the
 exact OSS Response and builder rather
 than duplicate them, and verify identity of ULID, Error, shared Gateway roles and
 ResponseFuture. Framework invocation and registration compatibility require

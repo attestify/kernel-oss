@@ -4,7 +4,7 @@
 
 ## Availability and boundary
 
-The unreleased Kernel OSS0.8.0 candidate implements the closed `Origin` enum,
+Kernel OSS0.8.0 implements the closed `Origin` enum,
 `OriginNamespace`, `OriginCode`, fifteen Kinds and owned builder inputs described
 by the [consumer contract](README.md). Released0.7.0 retains its earlier Error API.
 No release, component acceptance, downstream adoption or product qualification
@@ -133,7 +133,7 @@ migrated at their actual owners before adoption. Preserve historical positive an
 negative evidence with its original source. Do not silently remove a required
 runtime/compile-time capability, weaken tests or claim compatibility because the
 old source still builds. No source or effective Standard is changed merely by selecting this design.
-The consumer guide specifies the implemented candidate contract.
+The consumer guide specifies the implemented 0.8.0 contract.
 
 <a id="concrete-api-draft"></a>
 
@@ -641,7 +641,7 @@ migration require their scoped source review; settled naming/input choices do
 not themselves establish that evidence. OSS and Proprietary must use
 the same actual contract and implementing dependency, without a duplicate parser,
 enum or validator. A Proprietary dependency still pinned to0.7.0 supplies none of this
-candidate API. No source compatibility, immutable input, release or qualification
+0.8.0 API. No source compatibility, immutable input, release or qualification
 is established by this design page.
 
 The two suffix-specific methods were proposed but never exported, so withdrawing
@@ -1026,7 +1026,7 @@ No field-specific namespace diagnostic or extra invalid-field category is select
 ## Acceptance and consumer boundaries
 
 The typed constructors, builder and selected producer/teaching mappings are
-implemented in the local unreleased candidate. Source-realization review,
+implemented in Kernel OSS0.8.0. Source-realization review,
 component acceptance, SDK/facade recipe qualification, receiving adoption and
 publication remain separate. An actual immutable implementing OSS input is
 required for proprietary adoption; the local manifest version is insufficient.

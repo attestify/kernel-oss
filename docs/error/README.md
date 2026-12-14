@@ -2,21 +2,20 @@
 
 ## Availability and effectivity
 
-**This contract describes the implemented, unreleased Kernel OSS 0.8.0 candidate.**
+**This contract describes the Kernel OSS 0.8.0 Error API.**
 It provides typed suffix-free Origin construction, the exact fifteen Kinds and
-optional Classification/occurrence building below. It is not available from a
-published release tag. Source tests do not establish component acceptance,
-downstream adoption, composed qualification or release availability.
+optional Classification/occurrence building below. Use the supported signed Git
+installation coordinate in the [repository README](../../README.md#add-the-crate).
+Publication, component acceptance, downstream adoption and composed qualification
+remain separate claims; this contract does not record those decisions or results.
 
-Released **0.7.0** uses the older Descriptor/schema-version/current/origin
+Version **0.7.0** uses the older Descriptor/schema-version/current/origin
 provenance model and has neither Classification, ErrorDefinition nor ErrorBuilder.
 The earlier unreleased0.8.0 working profile used nine Kinds, full-ARN namespace
 input and the longer ErrorOriginNamespace/ErrorOriginCode names; those interfaces
-are superseded in this checkout. Keep the published installation coordinate in
-the [repository README](../../README.md#add-the-crate) until a compatible immutable
-implementation is published and verified. A version string alone proves no API.
+are superseded by this API. A version string alone proves no API compatibility.
 
-All declarations and recipes below describe this checkout unless explicitly
+All declarations and recipes below describe the 0.8.0 API unless explicitly
 labelled released or historical. The public namespaces have34 callable Origin
 cases; GatewayEventHandler remains reserved and unavailable.
 
@@ -728,8 +727,8 @@ the actual selected SDK before support is claimed.
 
 ## Compatibility and migration
 
-This is a source-breaking revision to the unreleased candidate and the released
-0.7.0 API. Existing immutable tags and historical release evidence remain intact.
+This is a source-breaking revision to the earlier unreleased working profile and
+the 0.7.0 API. Existing immutable tags and historical release evidence remain intact.
 Public Rust APIs have no binary/FFI/layout promise. Rebuild consumers against one
 actual resolved implementing Kernel crate identity; matching names or versions
 across different Cargo source selectors is not type-identity proof.

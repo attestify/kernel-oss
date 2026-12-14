@@ -5,9 +5,9 @@ Version headings identify crate releases; unreleased work is explicitly marked.
 This consolidates the existing release documents, not a complete history of all
 earlier releases.
 
-## 0.8.0 — Unreleased candidate
+## 0.8.0
 
-Candidate crate version: `0.8.0`. No release tag or publication is claimed.
+Release tag: `0.8.0`.
 Tags use plain version numbers without a prefix. The Error consumer contract
 and delivery records do not define an additional Kernel release tag.
 
@@ -69,9 +69,9 @@ is provided. Keep the ordinary `Result<T, Error>` failure channel. The builder i
 optional and does not replace the three direct constructors.
 
 Rebuild and verify consumers against one actual resolved Kernel source identity.
-This candidate does not establish facade/proprietary adoption, Application/product
-qualification or release availability. Keep published 0.7.0 coordinates until an
-actual implementing immutable release is published and accepted by the consumer.
+This release does not establish facade/proprietary adoption or Application/product
+qualification. Each consumer must accept the compatible immutable 0.8.0 input and
+verify its actual resolved graph before upgrading.
 
 ## 0.7.0 — 2026-10-26
 
